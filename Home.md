@@ -1,5 +1,3 @@
-```markdown
-
 # Git Wiki Builder
 
 **AI-powered GitHub Wiki generator that automatically creates comprehensive documentation for your projects.**
@@ -320,4 +318,4 @@ See Git Wiki Builder in action:
 **⭐ Star this repository if Git Wiki Builder helps your project!**
 
 Made with ❤️ for the developer community
-```text
+
