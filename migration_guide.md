@@ -1,115 +1,112 @@
-# Migration Guide for Git Wiki Builder
+# Migration Guide
 
-Welcome to the **Migration Guide** for the **Git Wiki Builder**! This document provides comprehensive instructions for users who are migrating from previous versions of Git Wiki Builder or transitioning from other documentation solutions to Git Wiki Builder.
+Welcome to the **Migration Guide** for the **git-wiki-builder** project. This document provides comprehensive instructions and best practices for migrating your existing documentation to the Git Wiki Builder framework. Whether you are transitioning from a different documentation system or upgrading from an earlier version of Git Wiki Builder, this guide will help you navigate the process smoothly.
 
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Key Changes](#key-changes)
-- [Migration Steps](#migration-steps)
-  - [Step 1: Backup Your Existing Documentation](#step-1-backup-your-existing-documentation)
-  - [Step 2: Install the Latest Version](#step-2-install-the-latest-version)
-  - [Step 3: Update Configuration Files](#step-3-update-configuration-files)
-  - [Step 4: Review and Adjust Custom Prompts](#step-4-review-and-adjust-custom-prompts)
-  - [Step 5: Test the Migration](#step-5-test-the-migration)
-- [Troubleshooting](#troubleshooting)
-- [Additional Resources](#additional-resources)
+- [1. Overview](#1-overview)
+- [2. Prerequisites](#2-prerequisites)
+- [3. Migration Steps](#3-migration-steps)
+  - [3.1. Backup Your Existing Documentation](#31-backup-your-existing-documentation)
+  - [3.2. Install Git Wiki Builder](#32-install-git-wiki-builder)
+  - [3.3. Configure Your Project](#33-configure-your-project)
+  - [3.4. Generate Wiki Documentation](#34-generate-wiki-documentation)
+  - [3.5. Review and Customize](#35-review-and-customize)
+- [4. Troubleshooting](#4-troubleshooting)
+- [5. Additional Resources](#5-additional-resources)
 
-## Introduction
+## 1. Overview
 
-The Git Wiki Builder is designed to simplify the process of creating and maintaining documentation for your projects. As we evolve, there may be significant changes in features, configurations, or workflows that require users to adapt their existing setups. This migration guide aims to facilitate a smooth transition to the latest version of Git Wiki Builder.
+The **git-wiki-builder** is designed to simplify the process of creating and maintaining documentation for your projects. This migration guide will assist you in moving your existing documentation into the Git Wiki Builder framework, ensuring that you can take full advantage of its AI-powered features and automated updates.
 
-## Key Changes
+## 2. Prerequisites
 
-Before proceeding with the migration, it's essential to understand the key changes introduced in the latest version:
+Before you begin the migration process, ensure that you have the following:
 
-- **Enhanced AI Capabilities**: Improved integration with AI providers for better content generation.
-- **Configuration File Updates**: New structure for `.git-wiki-builder.yml` to support additional features.
-- **New Command Line Options**: Additional options for customization and control over the documentation generation process.
-- **Improved Markdown Validation**: More robust validation checks to ensure high-quality output.
+- Access to your existing documentation files (e.g., README.md, docs/).
+- A GitHub repository where you want to set up the Git Wiki.
+- Basic knowledge of Git and command-line operations.
 
-## Migration Steps
+## 3. Migration Steps
 
-### Step 1: Backup Your Existing Documentation
+### 3.1. Backup Your Existing Documentation
 
-Before making any changes, ensure you have a backup of your existing documentation and configuration files. You can do this by copying your repository to a safe location:
-
-```bash
-cp -r your-repo your-repo-backup
-```python
-
-### Step 2: Install the Latest Version
-
-To migrate to the latest version of Git Wiki Builder, you need to install or upgrade the package. Run the following command:
+Before making any changes, it is crucial to back up your existing documentation. You can do this by creating a copy of your documentation files in a separate directory.
 
 ```bash
-pip install --upgrade git-wiki-builder
+mkdir -p ~/backup-docs
+cp -r /path/to/your/docs/* ~/backup-docs/
 ```python
 
-### Step 3: Update Configuration Files
+### 3.2. Install Git Wiki Builder
 
-The configuration file format may have changed. Create or update your `.git-wiki-builder.yml` file in the root of your project. Here’s an example of the new structure:
+If you haven't already installed Git Wiki Builder, you can do so using pip. Run the following command in your terminal:
+
+```bash
+pip install git-wiki-builder
+```python
+
+### 3.3. Configure Your Project
+
+Create a configuration file named `.git-wiki-builder.yml` in the root of your project. This file will define how Git Wiki Builder should process your documentation.
 
 ```yaml
 
 # .git-wiki-builder.yml
 
 ai:
-  provider: "github"  # Options: "github", "openai", "anthropic"
-  model: "gpt-4"      # Specify the AI model to use
+  provider: "github"      # Use GitHub's AI models
+  model: "gpt-4o-mini"    # Fast and efficient model
 
-output:
-  directory: "./wiki-output"  # Local output directory for generated wiki
-
-validation:
-  skip: false  # Enable or disable markdown validation
+# Custom Wiki Structure
 
 wiki_structure:
   "Home": ["overview", "quick_start"]
   "Documentation": ["user_guide", "api_docs"]
-  "Support": ["faq", "troubleshooting"]
-```json
+  "Development": ["contributing", "setup"]
 
-### Step 4: Review and Adjust Custom Prompts
+# Validation
 
-If you have been using custom prompts, review and update them to align with the new features. Create or modify your `custom-prompts.yml` file:
-
-```yaml
-home: |
-  Create an engaging home page for {project_name}.
-  Highlight: {key_features}
-  Make it beginner-friendly and engaging.
-
-installation: |
-  Write clear installation instructions for {project_name}.
+validation:
+  skip: false  # Enable markdown validation
 ```bash
 
-### Step 5: Test the Migration
+### 3.4. Generate Wiki Documentation
 
-After completing the above steps, test the migration by generating the wiki documentation:
+Once your configuration is set up, you can generate the wiki documentation. Run the following command in your project root:
 
 ```bash
-git-wiki-builder --dry-run --output-dir ./wiki-preview
+git-wiki-builder
 ```bash
 
-Review the output in the `wiki-preview` directory to ensure everything is generated correctly. If you encounter issues, refer to the troubleshooting section below.
+This command will analyze your project files and create a structured GitHub Wiki based on your configuration.
 
-## Troubleshooting
+### 3.5. Review and Customize
 
-If you experience any issues during the migration, consider the following common problems:
+After the generation process is complete, review the generated wiki documentation. You may want to customize certain sections or add additional content. To do this, simply edit the markdown files in the generated wiki directory.
 
-1. **Configuration Errors**: Ensure your `.git-wiki-builder.yml` file is correctly formatted and adheres to the new structure.
-2. **AI Provider Issues**: Verify that you have the necessary API keys and permissions set for the selected AI provider.
-3. **Markdown Validation Failures**: If markdown validation fails, check the output for specific errors and adjust your documentation accordingly.
+## 4. Troubleshooting
 
-## Additional Resources
+If you encounter issues during the migration process, consider the following troubleshooting tips:
 
-For further assistance and resources, refer to the following:
+- **No README file found**: Ensure that your README.md file is located in the root of your project.
+- **Invalid GitHub token**: Check that your GitHub token has the necessary permissions for writing to the wiki.
+- **Wiki generation failed**: Verify that your repository is public if you are using GitHub's free AI models, or configure an alternative AI provider with an API key.
 
-- [Official Git Wiki Builder Documentation](https://github.com/example/git-wiki-builder/wiki)
-- [GitHub Issues](https://github.com/example/git-wiki-builder/issues) for reporting bugs or requesting features.
-- [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions) for community support and sharing experiences.
+For detailed error messages, run the command with verbose logging:
+
+```bash
+git-wiki-builder --verbose
+```bash
+
+## 5. Additional Resources
+
+For more information on using Git Wiki Builder, refer to the following resources:
+
+- [Git Wiki Builder Documentation](https://github.com/example/git-wiki-builder/wiki)
+- [GitHub Issues](https://github.com/example/git-wiki-builder/issues) - Report any issues you encounter.
+- [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions) - Join the community for support and suggestions.
 
 ---
 
-By following this migration guide, you should be able to transition smoothly to the latest version of Git Wiki Builder and take advantage of its enhanced features for generating comprehensive documentation. Happy documenting!
+By following this migration guide, you should be able to successfully transition your existing documentation to the Git Wiki Builder framework. Enjoy the benefits of automated, AI-powered documentation generation!

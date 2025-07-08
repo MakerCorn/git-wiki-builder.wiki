@@ -1,95 +1,108 @@
-# Release Notes - Git Wiki Builder
+# Release Notes for Git Wiki Builder
 
-Welcome to the **Release Notes** section of the Git Wiki Builder changelog. This document provides a comprehensive overview of the changes, enhancements, and fixes made in each release of the Git Wiki Builder project. Stay updated with the latest improvements and features to enhance your experience with our AI-powered GitHub Wiki generator.
+Welcome to the **Release Notes** section of the Git Wiki Builder's changelog. This document provides a comprehensive overview of the changes, enhancements, and fixes made in each release of the Git Wiki Builder project. Keeping track of these changes will help you stay informed about the latest features and improvements.
 
 ## Table of Contents
 
-- [Version 1.0.0](#version-100)
-  - [Release Date](#release-date)
-  - [New Features](#new-features)
-  - [Improvements](#improvements)
-  - [Bug Fixes](#bug-fixes)
-- [Version 0.9.0](#version-090)
-  - [Release Date](#release-date-1)
-  - [New Features](#new-features-1)
-  - [Improvements](#improvements-1)
-  - [Bug Fixes](#bug-fixes-1)
-- [Version 0.8.0](#version-080)
-  - [Release Date](#release-date-2)
-  - [New Features](#new-features-2)
-  - [Improvements](#improvements-2)
-  - [Bug Fixes](#bug-fixes-2)
-- [How to Upgrade](#how-to-upgrade)
+- [Versioning](#versioning)
+- [Release Notes](#release-notes)
+  - [Version 1.0.0](#version-100)
+  - [Version 1.1.0](#version-110)
+  - [Version 1.2.0](#version-120)
+- [How to Contribute](#how-to-contribute)
 - [Troubleshooting](#troubleshooting)
+- [Related Links](#related-links)
 
-## Version 1.0.0
+## Versioning
 
-### Release Date
-**October 15, 2023**
+Git Wiki Builder follows [Semantic Versioning](https://semver.org/) (SemVer). Each version number consists of three parts: **MAJOR.MINOR.PATCH**.
 
-### New Features
-- **AI Model Upgrade**: Integrated the latest GitHub AI models for improved content generation.
-- **Custom Configuration Options**: Users can now specify custom prompts and configuration files to tailor the documentation output.
-- **Enhanced Markdown Validation**: Improved markdown validation checks to ensure generated content adheres to best practices.
+- **MAJOR** version: Increments when there are incompatible API changes.
+- **MINOR** version: Increments when functionality is added in a backward-compatible manner.
+- **PATCH** version: Increments when backward-compatible bug fixes are introduced.
 
-### Improvements
-- **Performance Optimization**: Reduced the time taken for wiki generation by optimizing the content analysis algorithm.
-- **Documentation Updates**: Updated the user guide and API reference to reflect the latest features and usage instructions.
+## Release Notes
 
-### Bug Fixes
-- **Fixed Issue with Empty README**: Resolved a bug where the generator would fail if the README.md file was empty.
-- **Corrected Path Handling**: Fixed issues with path resolution for nested directories in the project structure.
+### Version 1.0.0 (October 1, 2023)
 
-## Version 0.9.0
+- **Initial Release**: Launched the Git Wiki Builder with core functionalities.
+- **Features**:
+  - Automated generation of GitHub Wiki from project README and documentation.
+  - AI-powered content creation using GitHub's hosted models.
+  - Zero configuration setup with sensible defaults.
+  - Comprehensive wiki structure including Home, Getting Started, User Guide, API Reference, Development, Deployment, FAQ, and Changelog.
+- **Installation**:
+  - Available via PyPI: `pip install git-wiki-builder`.
+- **Documentation**: Complete user guide and examples provided.
 
-### Release Date
-**September 10, 2023**
+### Version 1.1.0 (October 15, 2023)
 
-### New Features
-- **Multi-language Support**: Added support for generating documentation in multiple languages.
-- **API Reference Generation**: Automatically generates API documentation if OpenAPI specifications are detected in the project.
+- **Enhancements**:
+  - Added support for custom configuration files (`.git-wiki-builder.yml`).
+  - Introduced the ability to specify custom prompts for AI content generation.
+  - Improved markdown validation and auto-fixing capabilities.
+- **Bug Fixes**:
+  - Fixed issues with incorrect API detection in certain project structures.
+  - Resolved bugs related to environment variable handling.
+- **Documentation Updates**: Expanded examples and troubleshooting sections.
 
-### Improvements
-- **User Interface Enhancements**: Improved command-line interface for better user experience and clearer error messages.
-- **Expanded Example Projects**: Added more example projects in the documentation to illustrate usage.
+### Version 1.2.0 (October 30, 2023)
 
-### Bug Fixes
-- **Fixed GitHub Actions Workflow**: Resolved issues with the GitHub Actions workflow not triggering correctly on certain events.
-- **Markdown Rendering Issues**: Fixed rendering issues in generated markdown files that caused formatting errors.
+- **New Features**:
+  - Added support for alternative AI providers (OpenAI and Anthropic).
+  - Introduced a dry-run mode for local testing without publishing.
+  - Enhanced logging capabilities for better debugging.
+- **Improvements**:
+  - Optimized the content analysis algorithm for better accuracy.
+  - Improved the user interface of the generated wiki.
+- **Bug Fixes**:
+  - Fixed issues with GitHub Actions integration for private repositories.
+  - Resolved markdown formatting issues in generated content.
+- **Documentation Updates**: Added detailed sections on advanced usage and custom prompts.
 
-## Version 0.8.0
+## How to Contribute
 
-### Release Date
-**August 1, 2023**
+We welcome contributions to Git Wiki Builder! If you would like to contribute, please follow these steps:
 
-### New Features
-- **Initial Release**: Launched the first version of Git Wiki Builder with core functionalities for generating GitHub wikis from project documentation.
-
-### Improvements
-- **Basic Configuration Options**: Introduced basic configuration options for users to customize the output directory and AI model.
-
-### Bug Fixes
-- **Initial Bug Fixes**: Addressed several minor bugs related to file handling and command-line arguments.
-
-## How to Upgrade
-
-To upgrade to the latest version of Git Wiki Builder, run the following command:
-
+1. **Fork the Repository**: Create a personal copy of the repository.
+2. **Create a Branch**: Use a descriptive name for your branch.
+   ```bash
+   git checkout -b feature/your-feature-name
 ```bash
-pip install --upgrade git-wiki-builder
-```
+3. **Make Changes**: Implement your feature or fix.
+4. **Commit Your Changes**: Write a clear commit message.
+   ```bash
+   git commit -m "Add new feature or fix"
+```bash
+5. **Push to Your Branch**:
+   ```bash
+   git push origin feature/your-feature-name
+```bash
+6. **Create a Pull Request**: Submit your changes for review.
 
-Ensure that you have the necessary permissions to install packages and that your environment is set up correctly.
+For more details, please refer to our [Contributing Guide](CONTRIBUTING.md).
 
 ## Troubleshooting
 
-### Common Issues
-- **Wiki Not Generating**: Ensure that your repository has a valid README.md file and that the wiki feature is enabled in the repository settings.
-- **Markdown Validation Errors**: If you encounter validation errors, check the generated markdown files for formatting issues. You can skip validation using the `--skip-validation` flag if necessary.
+If you encounter issues while using Git Wiki Builder, consider the following troubleshooting tips:
 
-### Getting Help
-For further assistance, please refer to the [GitHub Issues](https://github.com/example/git-wiki-builder/issues) page or consult the [Documentation Wiki](https://github.com/example/git-wiki-builder/wiki).
+- **Common Issues**:
+  - **"No README file found"**: Ensure that your project has a `README.md` file in the root directory.
+  - **"Invalid GitHub token"**: Verify that your GitHub token has the necessary permissions.
+  - **"Wiki generation failed"**: Check if your repository is public or configure an alternative AI provider.
+
+- **Debugging**: Enable verbose logging to get more detailed error messages:
+  ```bash
+  git-wiki-builder --verbose
+```bash
+
+## Related Links
+
+- [GitHub Repository](https://github.com/example/git-wiki-builder)
+- [Documentation Wiki](https://github.com/example/git-wiki-builder/wiki)
+- [Report Issues](https://github.com/example/git-wiki-builder/issues)
+- [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions)
 
 ---
 
-Stay tuned for more updates and enhancements as we continue to improve Git Wiki Builder!
+Stay updated with the latest changes and improvements to Git Wiki Builder. Happy documenting!

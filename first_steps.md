@@ -1,158 +1,198 @@
 # First Steps with Git Wiki Builder
 
-Welcome to the **First Steps** guide for **Git Wiki Builder**! This section will help you get started with generating your GitHub Wiki documentation quickly and efficiently. Whether you're a beginner or an experienced developer, this guide will walk you through the essential steps to set up and use Git Wiki Builder effectively.
+Welcome to the **First Steps** guide for **Git Wiki Builder**! This section will help you get started with generating your own GitHub Wiki documentation using our AI-powered tool. Follow the steps below to set up your project and create a comprehensive wiki effortlessly.
 
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [One-Command Setup](#one-command-setup)
-- [Manual Setup](#manual-setup)
-- [Enabling Wiki in GitHub](#enabling-wiki-in-github)
-- [Generating Your Wiki](#generating-your-wiki)
-- [Troubleshooting](#troubleshooting)
-- [Next Steps](#next-steps)
+- [1. Overview](#1-overview)
+- [2. Prerequisites](#2-prerequisites)
+- [3. Installation](#3-installation)
+- [4. Quick Setup](#4-quick-setup)
+- [5. Generating Your First Wiki](#5-generating-your-first-wiki)
+- [6. Customizing Your Wiki](#6-customizing-your-wiki)
+- [7. Troubleshooting](#7-troubleshooting)
+- [8. Additional Resources](#8-additional-resources)
 
-## Introduction
+## 1. Overview
 
-Git Wiki Builder is an **AI-powered** tool that transforms your project's existing documentation into a comprehensive GitHub Wiki. By automating the documentation process, it saves you time and ensures that your wiki is always up-to-date with the latest changes in your project.
+**Git Wiki Builder** is designed to simplify the process of creating and maintaining documentation for your projects. By leveraging AI, it transforms your existing README files and project structure into a well-organized GitHub Wiki. This guide will walk you through the initial steps to get your wiki up and running.
 
-## Installation
+## 2. Prerequisites
 
-To get started, you need to install Git Wiki Builder. Follow the steps below:
+Before you begin, ensure you have the following:
 
-### 1. Install Git Wiki Builder
+- A GitHub account
+- A repository where you want to enable the wiki
+- Basic knowledge of using the command line
+- Python 3.8 or higher installed on your machine
 
-You can install Git Wiki Builder via pip. Open your terminal and run:
+## 3. Installation
+
+To install Git Wiki Builder, you can use pip, the Python package manager. Open your terminal and run:
 
 ```bash
 pip install git-wiki-builder
 ```python
 
-This command will download and install the latest version of Git Wiki Builder and its dependencies.
+This command will download and install the latest version of Git Wiki Builder.
 
-## One-Command Setup
+## 4. Quick Setup
 
-For a quick and easy setup, you can use the one-command setup script. This will automatically configure everything you need to get started.
+### Option 1: One-Command Setup
 
-### Run the Setup Script
-
-In your repository root, execute the following command:
+For a quick and easy setup, you can run the following command in your repository root:
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/example/git-wiki-builder/main/setup-wiki.sh | bash
 ```bash
 
-This script will:
-- Create the necessary GitHub Actions workflow.
-- Set up default configurations.
-- Update your `.gitignore` file.
-- Provide you with next steps to follow.
+This script will automatically create the necessary GitHub Actions workflow and set up default configurations.
 
-## Manual Setup
+### Option 2: Manual Setup
 
-If you prefer to set up Git Wiki Builder manually, follow these steps:
+If you prefer to set up manually, follow these steps:
 
-### 1. Create the Workflow File
-
-First, create the directory for your GitHub Actions workflows:
-
-```bash
-mkdir -p .github/workflows
+1. **Create the Workflow Directory**:
+   ```bash
+   mkdir -p .github/workflows
 ```bash
 
-### 2. Add the Workflow Configuration
+2. **Create the Workflow File**:
+   Create a file named `.github/workflows/wiki.yml` and add the following content:
 
-Next, create a file named `.github/workflows/wiki.yml` and add the following content:
+   ```yaml
+   name: Generate Wiki Documentation
 
-```yaml
-name: Generate Wiki Documentation
+   on:
+     push:
+       branches: [main, master]
+       paths: ['README.md', 'docs/**', 'src/**', '*.md']
+     workflow_dispatch:
 
-on:
-  push:
-    branches: [main, master]
-    paths: ['README.md', 'docs/**', 'src/**', '*.md']
-  workflow_dispatch:
+   permissions:
+     contents: read
+     pages: write
+     id-token: write
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-jobs:
-  generate-wiki:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-      - run: pip install git-wiki-builder
-      - run: git-wiki-builder
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
+   jobs:
+     generate-wiki:
+       runs-on: ubuntu-latest
+       steps:
+        - uses: actions/checkout@v4
+           with:
+             fetch-depth: 0
+        - uses: actions/setup-python@v4
+           with:
+             python-version: '3.11'
+        - run: pip install git-wiki-builder
+        - run: git-wiki-builder
+           env:
+             GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+             GITHUB_REPOSITORY: ${{ github.repository }}
 ```python
 
-This configuration sets up the GitHub Actions workflow to automatically generate your wiki whenever changes are made to specific files.
+3. **Enable Wiki in Your Repository**:
+  - Go to your repository on GitHub.
+  - Navigate to **Settings** → **Features**.
+  - Ensure the **Wikis** option is checked.
 
-## Enabling Wiki in GitHub
-
-Before your wiki can be generated, you need to enable the Wiki feature in your GitHub repository:
-
-1. Navigate to your repository on GitHub.
-2. Go to **Settings**.
-3. Scroll down to the **Features** section.
-4. Check the box next to **Wikis** to enable it.
-
-## Generating Your Wiki
-
-Once you have completed the setup, you can generate your wiki. Follow these steps:
-
-### 1. Commit and Push Your Changes
-
-After setting up the workflow file, commit your changes and push them to your repository:
-
-```bash
-git add .github/workflows/wiki.yml
-git commit -m "Add automated wiki generation"
-git push
+4. **Commit and Push Your Changes**:
+   ```bash
+   git add .github/workflows/wiki.yml
+   git commit -m "Add automated wiki generation"
+   git push
 ```bash
 
-### 2. Check Your Wiki
+## 5. Generating Your First Wiki
 
-Your wiki will be automatically generated at:
+Once your setup is complete, you can generate your first wiki by simply pushing changes to your repository. The GitHub Actions workflow will automatically trigger and generate the wiki based on your README and other documentation files.
 
-```text
-https://github.com/yourusername/yourrepo/wiki
-```text
+1. **Make Changes**: Edit your `README.md` or add documentation files in the `docs/` or `src/` directories.
+2. **Push Changes**:
+   ```bash
+   git add README.md
+   git commit -m "Update README for wiki generation"
+   git push
+```bash
 
-Whenever you modify your `README.md`, `docs/`, or source code, the wiki will update automatically.
+3. **Access Your Wiki**: After the workflow completes, visit your wiki at:
+```yaml
+   https://github.com/yourusername/yourrepo/wiki
+```yaml
 
-## Troubleshooting
+## 6. Customizing Your Wiki
 
-If you encounter issues during the setup or generation process, consider the following tips:
+You can customize the generated wiki by creating a configuration file named `.git-wiki-builder.yml` in your repository root. Here’s an example configuration:
 
-- **Wiki Not Generating?**
-  - Ensure that the Wiki feature is enabled in your repository settings.
-  - Check the workflow logs in the **Actions** tab of your repository for any errors.
-  
-- **Common Errors:**
-  - **"No README file found"**: Ensure you have a `README.md` file in your repository root.
-  - **"Repository not found"**: Verify that your repository name is correct and that you have the necessary permissions.
+```yaml
 
-## Next Steps
+# AI Configuration
 
-Now that your GitHub Wiki is set up, consider the following actions to enhance your documentation:
+ai:
+  provider: "github"      # Options: "github", "openai", "anthropic"
+  model: "gpt-4o-mini"    # Fast and efficient model
 
-- **Customize Your Wiki**: Modify the default configuration to better suit your project's needs.
-- **Add Custom Prompts**: Create a `custom-prompts.yml` file to tailor the content generated by Git Wiki Builder.
-- **Explore Advanced Features**: Look into local testing and advanced usage options to maximize the potential of Git Wiki Builder.
+# Custom Wiki Structure
 
-For more detailed information, check out the [Git Wiki Builder Documentation](https://github.com/example/git-wiki-builder/wiki).
+wiki_structure:
+  "Home": ["overview", "quick_start"]
+  "Documentation": ["user_guide", "api_docs"]
+  "Development": ["contributing", "setup"]
+
+# Validation
+
+validation:
+  skip: false  # Enable markdown validation
+```yaml
+
+### Custom Prompts
+
+You can also create custom prompts to guide the AI in generating specific content. Create a file named `custom-prompts.yml`:
+
+```yaml
+home: |
+  Create a welcoming home page for {project_name}.
+  Highlight: {key_features}
+  Make it beginner-friendly and engaging.
+
+api_reference: |
+  Document the API for {project_name}.
+  Include authentication, endpoints, and examples.
+```json
+
+Use this file in your configuration:
+
+```yaml
+prompt:
+  file: "./custom-prompts.yml"
+```json
+
+## 7. Troubleshooting
+
+### Common Issues
+
+- **Wiki Not Generating**: Ensure that the GitHub Actions workflow is enabled and that the wiki feature is activated in your repository settings.
+- **API Key Issues**: If using an external AI provider, ensure that your API keys are set correctly in your environment variables.
+- **Markdown Validation Errors**: Check the generated markdown files for any formatting issues. You can skip validation by setting `skip: true` in your configuration.
+
+### Debugging Tips
+
+- Use the `--dry-run` option to test the generation locally without publishing:
+  ```bash
+  git-wiki-builder --dry-run --output-dir ./wiki-preview
+```bash
+
+- Enable verbose logging for more detailed output:
+  ```bash
+  git-wiki-builder --verbose
+```bash
+
+## 8. Additional Resources
+
+- [Git Wiki Builder Documentation](https://github.com/example/git-wiki-builder/wiki)
+- [GitHub Actions Documentation](https://docs.github.com/en/actions)
+- [Markdown Guide](https://www.markdownguide.org/)
 
 ---
 
-**Happy documenting!** 🎉 If you have any questions or need further assistance, feel free to reach out through our [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions).
+Congratulations! You are now ready to start using Git Wiki Builder to generate and maintain your project documentation. If you have any questions or need further assistance, feel free to reach out through our [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions) or [Report Issues](https://github.com/example/git-wiki-builder/issues). Happy documenting!

@@ -2,13 +2,12 @@
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
+- [Overview](#overview)
 - [Deployment Environments](#deployment-environments)
-  - [Local Deployment](#local-deployment)
-  - [Cloud Platform Deployment](#cloud-platform-deployment)
-    - [AWS Deployment](#aws-deployment)
-    - [GCP Deployment](#gcp-deployment)
-    - [Azure Deployment](#azure-deployment)
+- [Cloud Platform Deployment](#cloud-platform-deployment)
+  - [AWS Deployment](#aws-deployment)
+  - [GCP Deployment](#gcp-deployment)
+  - [Azure Deployment](#azure-deployment)
 - [Environment Configuration](#environment-configuration)
 - [Monitoring and Logging Setup](#monitoring-and-logging-setup)
 - [Scaling and Performance Considerations](#scaling-and-performance-considerations)
@@ -17,13 +16,21 @@
 - [CI/CD Deployment](#cicd-deployment)
 - [Troubleshooting Deployment Issues](#troubleshooting-deployment-issues)
 
-## Project Overview
+---
 
-**Git Wiki Builder** is an AI-powered GitHub Wiki generator that automatically creates comprehensive documentation for your projects. It transforms your project's README, documentation files, and code structure into a well-organized GitHub Wiki.
+## Overview
+
+Git Wiki Builder is an AI-powered tool that automatically generates comprehensive documentation for your projects and publishes it to a GitHub Wiki. This documentation outlines the steps to deploy Git Wiki Builder in various environments, including cloud platforms.
 
 ## Deployment Environments
 
-### Local Deployment
+Git Wiki Builder can be deployed in several environments:
+
+1. **Local Development Environment**
+2. **Cloud Platforms** (AWS, GCP, Azure)
+3. **CI/CD Pipelines**
+
+### Local Development Environment
 
 To deploy Git Wiki Builder locally, follow these steps:
 
@@ -32,206 +39,219 @@ To deploy Git Wiki Builder locally, follow these steps:
    pip install git-wiki-builder
 ```python
 
-2. **Generate Wiki Documentation**:
-   Navigate to your project directory and run:
+2. **Run the Tool**:
    ```bash
    git-wiki-builder
 ```bash
 
-3. **Verify Generated Wiki**:
-   Check the generated wiki files in your project directory.
+3. **Verify Output**:
+   Check the generated wiki files in your specified output directory.
 
-### Cloud Platform Deployment
+## Cloud Platform Deployment
 
-Git Wiki Builder can be deployed on various cloud platforms. Below are instructions for deploying on AWS, GCP, and Azure.
+### AWS Deployment
 
-#### AWS Deployment
-
-1. **Set Up AWS EC2 Instance**:
-  - Launch an EC2 instance with Ubuntu or Amazon Linux.
+1. **Set Up EC2 Instance**:
+  - Launch an EC2 instance with Ubuntu.
   - SSH into your instance.
 
 2. **Install Dependencies**:
    ```bash
    sudo apt update
    sudo apt install python3-pip git
-```python
-
-3. **Install Git Wiki Builder**:
-   ```bash
    pip3 install git-wiki-builder
 ```python
 
-4. **Configure Environment Variables**:
-   Set your environment variables as needed:
+3. **Configure Environment Variables**:
+   Set your GitHub token and repository:
    ```bash
    export GITHUB_TOKEN="your_github_token"
-   export GITHUB_REPOSITORY="owner/repo-name"
+   export GITHUB_REPOSITORY="username/repo"
 ```bash
 
-5. **Run Git Wiki Builder**:
+4. **Run Git Wiki Builder**:
    ```bash
    git-wiki-builder
 ```bash
 
-#### GCP Deployment
+5. **Automate with Cron Job** (optional):
+  - Edit crontab:
+   ```bash
+   crontab -e
+```bash
+  - Add a line to run the builder at a specified interval:
+   ```bash
+   0 * * * * /usr/bin/git-wiki-builder
+```bash
 
-1. **Set Up Google Cloud VM**:
-  - Create a new VM instance using Google Cloud Console.
+### GCP Deployment
+
+1. **Set Up Google Compute Engine**:
+  - Create a VM instance with Debian or Ubuntu.
+  - SSH into your instance.
+
+2. **Install Dependencies**:
+   ```bash
+   sudo apt update
+   sudo apt install python3-pip git
+   pip3 install git-wiki-builder
+```python
+
+3. **Configure Environment Variables**:
+   ```bash
+   export GITHUB_TOKEN="your_github_token"
+   export GITHUB_REPOSITORY="username/repo"
+```bash
+
+4. **Run Git Wiki Builder**:
+   ```bash
+   git-wiki-builder
+```bash
+
+5. **Automate with Cron Job** (optional):
+  - Edit crontab:
+   ```bash
+   crontab -e
+```bash
+  - Add a line to run the builder at a specified interval.
+
+### Azure Deployment
+
+1. **Set Up Azure Virtual Machine**:
+  - Create a VM with Ubuntu.
   - SSH into your VM.
 
 2. **Install Dependencies**:
    ```bash
    sudo apt update
    sudo apt install python3-pip git
-```python
-
-3. **Install Git Wiki Builder**:
-   ```bash
    pip3 install git-wiki-builder
 ```python
 
-4. **Configure Environment Variables**:
-   Set your environment variables:
+3. **Configure Environment Variables**:
    ```bash
    export GITHUB_TOKEN="your_github_token"
-   export GITHUB_REPOSITORY="owner/repo-name"
+   export GITHUB_REPOSITORY="username/repo"
 ```bash
 
-5. **Run Git Wiki Builder**:
+4. **Run Git Wiki Builder**:
    ```bash
    git-wiki-builder
 ```bash
 
-#### Azure Deployment
-
-1. **Set Up Azure VM**:
-  - Create a new Virtual Machine in Azure.
-  - SSH into your VM.
-
-2. **Install Dependencies**:
+5. **Automate with Cron Job** (optional):
+  - Edit crontab:
    ```bash
-   sudo apt update
-   sudo apt install python3-pip git
-```python
-
-3. **Install Git Wiki Builder**:
-   ```bash
-   pip3 install git-wiki-builder
-```python
-
-4. **Configure Environment Variables**:
-   Set your environment variables:
-   ```bash
-   export GITHUB_TOKEN="your_github_token"
-   export GITHUB_REPOSITORY="owner/repo-name"
+   crontab -e
 ```bash
-
-5. **Run Git Wiki Builder**:
-   ```bash
-   git-wiki-builder
-```bash
+  - Add a line to run the builder at a specified interval.
 
 ## Environment Configuration
 
-To configure Git Wiki Builder, create a `.git-wiki-builder.yml` file in your project root with the following structure:
+- Create a configuration file `.git-wiki-builder.yml` in your project root:
+  ```yaml
+  ai:
+    provider: "github"
+    model: "gpt-4o-mini"
 
-```yaml
-ai:
-  provider: "github"  # Options: "github", "openai", "anthropic"
-  model: "gpt-4o-mini"  # Specify the AI model
+  validation:
+    skip: false
+```bash
 
-output:
-  directory: "./wiki-output"  # Local output directory
-
-validation:
-  skip: false  # Enable or disable markdown validation
+- Set environment variables for sensitive data:
+  ```bash
+  export GITHUB_TOKEN="your_github_token"
+  export GITHUB_REPOSITORY="username/repo"
 ```bash
 
 ## Monitoring and Logging Setup
 
-1. **Enable GitHub Actions**:
-   Ensure that your GitHub Actions workflow is set up to monitor changes in your repository.
+1. **Use GitHub Actions Logs**:
+  - Monitor the Actions tab in your GitHub repository for logs related to wiki generation.
 
-2. **Log Outputs**:
-   Use logging options in Git Wiki Builder to capture detailed logs:
+2. **Local Logging**:
+  - Enable verbose logging during local runs:
    ```bash
    git-wiki-builder --verbose
 ```bash
 
-3. **Cloud Monitoring**:
-  - For AWS, use CloudWatch to monitor logs and set alarms.
-  - For GCP, use Stackdriver for logging and monitoring.
-  - For Azure, use Azure Monitor.
+3. **Log Files**:
+  - Redirect output to a log file:
+   ```bash
+   git-wiki-builder > git-wiki-builder.log 2>&1
+```bash
 
 ## Scaling and Performance Considerations
 
-- **Horizontal Scaling**: Deploy multiple instances of Git Wiki Builder if you expect high traffic or frequent updates.
-- **Load Balancing**: Use a load balancer to distribute traffic across multiple instances.
-- **Caching**: Implement caching strategies for frequently accessed documentation.
+- **Horizontal Scaling**: Deploy multiple instances of Git Wiki Builder behind a load balancer if generating large wikis frequently.
+- **Caching**: Implement caching for static content to reduce load times.
+- **Resource Allocation**: Ensure your cloud instance has sufficient CPU and memory for large projects.
 
 ## Security Best Practices
 
-1. **Use Environment Variables**: Store sensitive information like API keys in environment variables instead of hardcoding them.
-2. **GitHub Token Permissions**: Ensure that your GitHub token has the least privilege necessary for the operations.
+1. **Environment Variables**: Store sensitive information like API keys in environment variables.
+2. **Access Control**: Limit GitHub token permissions to only what is necessary.
 3. **Regular Updates**: Keep Git Wiki Builder and its dependencies updated to mitigate vulnerabilities.
 
 ## Backup and Disaster Recovery
 
-1. **Regular Backups**: Schedule regular backups of your generated wiki documentation.
-2. **Version Control**: Use Git to version control your wiki files and commit changes regularly.
-3. **Disaster Recovery Plan**: Document a recovery plan that outlines steps to restore your wiki in case of data loss.
+1. **Backup Wiki**: Regularly clone your GitHub Wiki repository to a local machine or another cloud storage.
+   ```bash
+   git clone https://github.com/username/repo.wiki.git
+```bash
+
+2. **Automate Backups**: Set up a cron job to automate the backup process.
+
+3. **Disaster Recovery Plan**: Document steps to restore the wiki from backups in case of data loss.
 
 ## CI/CD Deployment
 
-To set up CI/CD for Git Wiki Builder, create a GitHub Actions workflow file `.github/workflows/wiki.yml`:
+1. **Create GitHub Actions Workflow**:
+  - Add a workflow file `.github/workflows/wiki.yml`:
+   ```yaml
+   name: Generate Wiki Documentation
 
-```yaml
-name: Generate Wiki Documentation
+   on:
+     push:
+       branches: [main]
+       paths: ['README.md', 'docs/**']
 
-on:
-  push:
-    branches: [main, master]
-    paths: ['README.md', 'docs/**', 'src/**', '*.md']
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-jobs:
-  generate-wiki:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-      - run: pip install git-wiki-builder
-      - run: git-wiki-builder
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
+   jobs:
+     generate-wiki:
+       runs-on: ubuntu-latest
+       steps:
+        - uses: actions/checkout@v2
+        - name: Set up Python
+           uses: actions/setup-python@v2
+           with:
+             python-version: '3.8'
+        - run: pip install git-wiki-builder
+        - run: git-wiki-builder
+           env:
+             GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+             GITHUB_REPOSITORY: ${{ github.repository }}
 ```python
+
+2. **Trigger on Push**: The workflow will automatically trigger on changes to the specified files.
 
 ## Troubleshooting Deployment Issues
 
 1. **Common Issues**:
-  - **"No README file found"**: Ensure you have a `README.md` in your repository root.
-  - **"Invalid GitHub token"**: Check your token permissions and expiration.
-  - **"Repository not found"**: Verify the repository name format and access permissions.
+  - **Invalid GitHub Token**: Ensure the token has the correct permissions.
+  - **Wiki Not Generating**: Check if the wiki feature is enabled in the repository settings.
 
-2. **Verbose Logging**:
-   Use verbose logging to get detailed error messages:
+2. **Logs**:
+  - Review logs in the Actions tab for errors during the wiki generation process.
+
+3. **Local Testing**:
+  - Test locally with verbose logging to identify issues:
    ```bash
    git-wiki-builder --verbose
 ```bash
 
-3. **Local Testing**:
-   Test your setup locally before deploying to the cloud:
-   ```bash
-   git-wiki-builder --dry-run --output-dir ./local-wiki-preview
-```bash
+4. **Environment Variables**:
+  - Ensure all required environment variables are set correctly.
 
-By following this comprehensive deployment documentation, you can successfully set up and manage Git Wiki Builder in various environments while ensuring best practices for security, monitoring, and performance.
+---
+
+This documentation provides a comprehensive guide to deploying Git Wiki Builder across various environments, ensuring you can generate and maintain your project's documentation effectively. For further assistance, refer to the [Git Wiki Builder Documentation](https://github.com/example/git-wiki-builder/wiki).

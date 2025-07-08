@@ -1,83 +1,97 @@
 # Features of Git Wiki Builder
 
-Welcome to the **Features** page of the Git Wiki Builder User Guide! This section provides an in-depth overview of the key features that make Git Wiki Builder an essential tool for generating comprehensive GitHub Wikis for your projects.
+Welcome to the **Features** page of the Git Wiki Builder User Guide! This section provides a comprehensive overview of the key features that make Git Wiki Builder an essential tool for generating AI-powered documentation for your projects.
 
 ## Table of Contents
 
 - [Overview](#overview)
 - [Key Features](#key-features)
-- [Generated Wiki Structure](#generated-wiki-structure)
-- [Customization Options](#customization-options)
+- [What It Creates](#what-it-creates)
 - [Supported Project Types](#supported-project-types)
-- [Troubleshooting](#troubleshooting)
+- [Customization Options](#customization-options)
+- [Troubleshooting Tips](#troubleshooting-tips)
 - [Conclusion](#conclusion)
 
 ## Overview
 
-Git Wiki Builder is an **AI-powered GitHub Wiki generator** that transforms your project's README, documentation files, and code structure into a well-organized GitHub Wiki. It automates the documentation process, ensuring that your project is always up-to-date and professionally presented.
+Git Wiki Builder is an AI-powered tool that automatically generates comprehensive documentation for your projects, transforming your README, documentation files, and code structure into a well-organized GitHub Wiki. It streamlines the documentation process, making it easier and faster to maintain up-to-date project information.
 
 ## Key Features
 
-### 🤖 AI-Powered
+### 🤖 AI-Powered Documentation
 
-- Utilizes GitHub's hosted AI models (free for public repositories) to generate high-quality content.
-- Automatically analyzes your project to create relevant documentation.
+- **Intelligent Content Generation**: Utilizes GitHub's hosted AI models to analyze your project and generate high-quality content.
+- **Free for Public Repositories**: Leverage powerful AI capabilities without incurring costs.
 
 ### 🚀 Zero Configuration
 
-- Works out-of-the-box with sensible defaults, requiring minimal setup to get started.
+- **Out-of-the-Box Functionality**: Works seamlessly with sensible defaults, requiring minimal setup to get started.
 
-### ⚡ Automated Documentation
+### ⚡ Automated Updates
 
-- Integrates seamlessly with GitHub Actions for continuous documentation updates.
-- Automatically regenerates the wiki whenever changes are made to the README.md, documentation files, or source code.
+- **Continuous Documentation**: Integrates with GitHub Actions to automatically regenerate the wiki whenever relevant files change (e.g., README.md, docs/, or source code).
 
 ### 📚 Comprehensive Wiki Structure
 
-- Generates a complete wiki structure with multiple sections, ensuring thorough coverage of your project.
+- **Multi-Section Generation**: Automatically creates a complete wiki structure, including sections like Home, Getting Started, User Guide, API Reference, Development, Deployment, FAQ, and Changelog.
 
-### 🎯 Intelligent Analysis
+### 🎯 Intelligent Project Analysis
 
-- Detects APIs, Docker configurations, tests, and other project components to tailor the documentation accordingly.
+- **Feature Detection**: Analyzes your project to detect APIs, Docker configurations, tests, and more, ensuring comprehensive documentation coverage.
 
 ### ✅ Quality Assurance
 
-- Built-in markdown validation and auto-fixing features ensure that the generated content adheres to best practices.
+- **Markdown Validation**: Built-in validation checks for markdown formatting, with auto-fixing capabilities to ensure high-quality output.
 
-### 🔧 Customizable
+### 🔧 Customizable Options
 
-- Offers flexible prompts and configuration options to tailor the documentation generation process to your specific needs.
+- **Flexible Configuration**: Customize prompts and configuration settings to tailor the generated content to your project's specific needs.
 
 ### 💰 Cost-Effective
 
-- Leverages free GitHub Models for public repositories, making it an economical choice for open-source projects.
+- **Utilizes Free Resources**: For public repositories, Git Wiki Builder uses free GitHub Models, making it a budget-friendly solution for documentation.
 
-## Generated Wiki Structure
+## What It Creates
 
-Git Wiki Builder automatically creates a comprehensive wiki structure that includes:
+Git Wiki Builder automatically generates a well-structured wiki with the following sections:
 
-- **🏠 Home**: Overview of the project and navigation links.
-- **🚀 Getting Started**: Installation instructions, configuration steps, and initial usage.
-- **📖 User Guide**: Detailed features, usage examples, and tutorials.
-- **🔌 API Reference**: Documentation for detected APIs, including endpoints and usage examples.
-- **👩‍💻 Development**: Guidelines for contributing, setup instructions, and testing procedures.
-- **🚢 Deployment**: Best practices and guides for deploying your project.
-- **❓ FAQ**: Answers to common questions and troubleshooting tips.
-- **📝 Changelog**: Release notes and migration guides.
+- **🏠 Home**: Provides an overview of the project and navigation links.
+- **🚀 Getting Started**: Includes installation instructions, configuration steps, and first steps to help users get up and running quickly.
+- **📖 User Guide**: Contains features, usage examples, and tutorials to assist users in utilizing the project effectively.
+- **🔌 API Reference**: Automatically generated documentation for APIs detected within the project.
+- **👩‍💻 Development**: Offers contributing guidelines, setup instructions, and testing information for developers.
+- **🚢 Deployment**: Provides deployment guides and best practices for getting the project into production.
+- **❓ FAQ**: Addresses common questions and troubleshooting tips to help users resolve issues.
+- **📝 Changelog**: Keeps track of release notes and migration guides for version updates.
+
+## Supported Project Types
+
+Git Wiki Builder is versatile and works with any project type, but it provides enhanced support for the following technologies:
+
+| Technology | Auto-Detected Features |
+|------------|------------------------|
+| **Python** | Dependencies, virtual environments, testing frameworks |
+| **Node.js** | Package.json, npm scripts, testing |
+| **Docker** | Container deployment, compose files |
+| **APIs** | OpenAPI specs, endpoint documentation |
+| **CI/CD** | GitHub Actions, deployment pipelines |
+| **Databases** | Schema documentation, migrations |
 
 ## Customization Options
 
-### Custom Configuration
+Git Wiki Builder allows for extensive customization to meet your project’s needs:
 
-You can customize the behavior of Git Wiki Builder by creating a `.git-wiki-builder.yml` file in your project root. Below is an example configuration:
+### Custom Configuration File
+
+You can create a `.git-wiki-builder.yml` file in your project root to specify custom settings:
 
 ```yaml
 
 # AI Configuration
 
 ai:
-  provider: "github"      # Options: "github", "openai", "anthropic"
-  model: "gpt-4o-mini"    # Fast and efficient model
+  provider: "openai"  # Specify the AI provider
+  model: "gpt-4"      # Choose the model to use
 
 # Custom Wiki Structure
 
@@ -86,7 +100,7 @@ wiki_structure:
   "Documentation": ["user_guide", "api_docs"]
   "Development": ["contributing", "setup"]
 
-# Validation
+# Validation Settings
 
 validation:
   skip: false  # Enable markdown validation
@@ -94,7 +108,7 @@ validation:
 
 ### Custom Prompts
 
-You can also create custom prompts to tailor the content generation. For example, create a `custom-prompts.yml` file:
+You can create a `custom-prompts.yml` file to define specific prompts for content generation:
 
 ```yaml
 home: |
@@ -106,57 +120,18 @@ api_reference: |
   Document the API for {project_name}.
   Include authentication, endpoints, and examples.
   Code structure: {code_structure}
-```bash
+```json
 
-Use the custom prompts with the command:
+## Troubleshooting Tips
 
-```bash
-git-wiki-builder --prompt-file custom-prompts.yml
-```python
+While Git Wiki Builder is designed to be user-friendly, you may encounter some common issues. Here are a few troubleshooting tips:
 
-## Supported Project Types
-
-Git Wiki Builder is designed to work with **any project**, but it provides enhanced support for the following technologies:
-
-| Technology | Auto-Detected Features |
-|------------|------------------------|
-| **Python** | Dependencies, virtual environments, testing frameworks |
-| **Node.js** | Package.json, npm scripts, testing |
-| **Docker** | Container deployment, compose files |
-| **APIs** | OpenAPI specs, endpoint documentation |
-| **CI/CD** | GitHub Actions, deployment pipelines |
-| **Databases** | Schema documentation, migrations |
-
-## Troubleshooting
-
-### Common Issues
-
-1. **API Key Not Found**
-  - **Error**: `OPENAI_API_KEY environment variable is required for OpenAI`
-  - **Solution**: Ensure you have set the `OPENAI_API_KEY` environment variable.
-
-2. **GitHub Token Issues**
-  - **Error**: `Invalid GitHub token`
-  - **Solution**: Check that your token has the necessary permissions and is not expired.
-
-3. **Repository Not Found**
-  - **Error**: `Repository owner/repo not found or no access`
-  - **Solution**: Verify the repository name format and ensure you have access.
-
-4. **Wiki Disabled**
-  - **Warning**: `Repository wiki may be disabled`
-  - **Solution**: Enable the wiki feature in your repository settings.
-
-5. **Markdown Validation Errors**
-  - **Warning**: `Validation issues for page_name: [errors]`
-  - **Solution**: Fix the markdown issues or skip validation using `--skip-validation`.
+- **API Key Issues**: Ensure that your API keys are correctly set in your environment variables.
+- **Wiki Not Generating**: Check if the wiki feature is enabled in your GitHub repository settings.
+- **Markdown Validation Errors**: Review the generated markdown files for formatting issues, and consider using the `--skip-validation` option if necessary.
 
 ## Conclusion
 
-Git Wiki Builder is a powerful tool that streamlines the process of creating and maintaining documentation for your projects. With its AI-powered features, comprehensive wiki structure, and customization options, it ensures that your documentation is always up-to-date and professionally presented.
+Git Wiki Builder is a powerful tool that simplifies the documentation process for developers. With its AI-powered content generation, automated updates, and customizable options, it ensures that your project documentation remains comprehensive, up-to-date, and easily accessible. Whether you're working on an open-source project or an enterprise application, Git Wiki Builder can help you maintain high-quality documentation with minimal effort.
 
-For further assistance, please refer to the [Git Wiki Builder Documentation](https://github.com/example/git-wiki-builder/wiki) or reach out through our [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions).
-
----
-
-**⭐ Star this repository if Git Wiki Builder helps your project!**
+For further information, please refer to the [User Guide](usage-guide.md) or explore the [GitHub repository](https://github.com/example/git-wiki-builder) for more resources.

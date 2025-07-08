@@ -70,12 +70,12 @@ pip install -e ".[dev]"
 
 ### Environment Variables
 
-| Variable                | Description                                   | Required                     |
-|-------------------------|-----------------------------------------------|------------------------------|
-| `OPENAI_API_KEY`       | OpenAI API key for GPT models                 | Yes (if using OpenAI)        |
-| `ANTHROPIC_API_KEY`    | Anthropic API key for Claude models           | Yes (if using Anthropic)     |
-| `GITHUB_TOKEN`          | GitHub personal access token                   | Yes (for publishing)         |
-| `GITHUB_REPOSITORY`     | Repository in format `owner/repo`            | Yes (for publishing)         |
+| Variable              | Description                                      | Required                       |
+|-----------------------|--------------------------------------------------|--------------------------------|
+| `OPENAI_API_KEY`     | OpenAI API key for GPT models                    | Yes (if using OpenAI)         |
+| `ANTHROPIC_API_KEY`  | Anthropic API key for Claude models              | Yes (if using Anthropic)      |
+| `GITHUB_TOKEN`        | GitHub personal access token                     | Yes (for publishing)          |
+| `GITHUB_REPOSITORY`   | Repository in format `owner/repo`               | Yes (for publishing)          |
 
 ### Configuration File
 
@@ -187,15 +187,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.11'
-      
+
       - name: Install Git Wiki Builder
         run: pip install git-wiki-builder
-      
+
       - name: Generate and publish wiki
         run: git-wiki-builder
         env:
@@ -234,30 +234,30 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      
+
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.11'
           cache: 'pip'
-      
+
       - name: Install Git Wiki Builder
         run: pip install git-wiki-builder
-      
+
       - name: Generate wiki (dry run for PRs)
         if: github.event_name == 'pull_request'
         run: git-wiki-builder --dry-run --output-dir ./wiki-preview
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      
+
       - name: Upload wiki preview
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: wiki-preview
           path: wiki-preview/
-      
+
       - name: Generate and publish wiki
         if: github.event_name != 'pull_request'
         run: git-wiki-builder --ai-provider ${{ inputs.ai_provider || 'openai' }}

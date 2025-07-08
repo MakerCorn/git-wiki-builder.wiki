@@ -1,141 +1,171 @@
 # Known Issues
 
-Welcome to the **Known Issues** page for the **Git Wiki Builder** project. This document outlines common problems users may encounter while using Git Wiki Builder, along with potential solutions and workarounds. We aim to provide clarity and assistance to enhance your experience with our tool.
+Welcome to the **Known Issues** section of the Git Wiki Builder FAQ. This page outlines common problems users may encounter while using Git Wiki Builder, along with their potential solutions. If you experience issues not listed here, please consider reaching out through our support channels.
 
 ## Table of Contents
 
 - [1. General Issues](#1-general-issues)
-- [2. Installation Problems](#2-installation-problems)
+- [2. Installation Issues](#2-installation-issues)
 - [3. Configuration Issues](#3-configuration-issues)
-- [4. Generation Errors](#4-generation-errors)
-- [5. GitHub Actions Failures](#5-github-actions-failures)
-- [6. API Key Issues](#6-api-key-issues)
-- [7. Markdown Validation Errors](#7-markdown-validation-errors)
-- [8. Contact and Support](#8-contact-and-support)
+- [4. Generation Issues](#4-generation-issues)
+- [5. Publishing Issues](#5-publishing-issues)
+- [6. API and Authentication Issues](#6-api-and-authentication-issues)
+- [7. Markdown Validation Issues](#7-markdown-validation-issues)
+- [8. Additional Resources](#8-additional-resources)
 
 ## 1. General Issues
 
-### Issue: Documentation Not Generated
+### 1.1. Documentation Not Found
 
-**Description**: Users may find that the wiki documentation is not generated as expected.
+**Problem:** Users may encounter an error indicating that documentation files (e.g., `README.md`, `docs/`) are not found.
 
-**Solution**:
-- Ensure that your project contains a `README.md` file in the root directory.
-- Verify that the necessary directories (`docs/`, `src/`, etc.) exist and contain relevant files.
-- Check the output logs for any error messages during the generation process.
+**Solution:**
+- Ensure that the documentation files exist in the root directory of your repository.
+- Verify the file names and paths for any typos or case sensitivity issues.
 
-### Issue: Incomplete Documentation
+### 1.2. Unsupported Project Structure
 
-**Description**: Some sections of the generated wiki may be missing or incomplete.
+**Problem:** The tool may not recognize the project structure, leading to incomplete wiki generation.
 
-**Solution**:
-- Review the content of your `README.md` and other documentation files to ensure they are comprehensive.
-- Use custom prompts to guide the AI in generating more specific content. Refer to the [Custom Prompts](#custom-prompts) section in the documentation for guidance.
+**Solution:**
+- Ensure your project follows a standard structure with a clear `README.md` and organized `docs/` directory.
+- Refer to the [Supported Project Types](#supported-project-types) section for guidance.
 
-## 2. Installation Problems
+## 2. Installation Issues
 
-### Issue: Installation Fails
+### 2.1. Installation Fails
 
-**Description**: Users may encounter errors when trying to install Git Wiki Builder.
+**Problem:** The installation of Git Wiki Builder fails with an error message.
 
-**Solution**:
-- Ensure you have Python 3.8 or higher installed. You can check your Python version with:
+**Solution:**
+- Ensure you are using Python 3.8 or higher. You can check your Python version with:
   ```bash
   python --version
 ```python
-- If using `pip`, ensure it is up to date:
+- If you are using a virtual environment, ensure it is activated before running the installation command:
   ```bash
-  pip install --upgrade pip
-```python
-- Try reinstalling Git Wiki Builder:
-  ```bash
-  pip uninstall git-wiki-builder
   pip install git-wiki-builder
 ```python
 
+### 2.2. Dependency Issues
+
+**Problem:** Missing dependencies or version conflicts during installation.
+
+**Solution:**
+- Upgrade `pip` and `setuptools`:
+  ```bash
+  pip install --upgrade pip setuptools
+```python
+- Check for specific dependency requirements in the [README](README.md).
+
 ## 3. Configuration Issues
 
-### Issue: Configuration File Not Recognized
+### 3.1. Invalid Configuration File
 
-**Description**: The custom configuration file is not being recognized.
+**Problem:** The configuration file `.git-wiki-builder.yml` is not recognized or contains errors.
 
-**Solution**:
-- Ensure the configuration file is named `.git-wiki-builder.yml` and is located in the root of your project.
-- Validate the YAML syntax in your configuration file. You can use online YAML validators to check for errors.
+**Solution:**
+- Validate your YAML syntax using an online YAML validator.
+- Ensure that the configuration file is located in the root directory of your project.
 
-### Issue: Environment Variables Not Set
+### 3.2. Environment Variables Not Set
 
-**Description**: Required environment variables are not set, leading to errors.
+**Problem:** Required environment variables are not set, leading to errors during execution.
 
-**Solution**:
-- Make sure to export the necessary environment variables before running the command:
+**Solution:**
+- Ensure that the following environment variables are set:
   ```bash
-  export GITHUB_TOKEN="your-github-token"
+  export GITHUB_TOKEN="your_github_token"
   export GITHUB_REPOSITORY="owner/repo-name"
 ```bash
-- You can also set these variables in your CI/CD environment if using GitHub Actions.
+- If using OpenAI or Anthropic, set the respective API keys:
+  ```bash
+  export OPENAI_API_KEY="your_openai_api_key"
+  export ANTHROPIC_API_KEY="your_anthropic_api_key"
+```bash
 
-## 4. Generation Errors
+## 4. Generation Issues
 
-### Issue: AI Generation Fails
+### 4.1. Wiki Not Generating
 
-**Description**: The AI fails to generate documentation due to various reasons.
+**Problem:** The wiki does not generate after running the command.
 
-**Solution**:
-- Check the logs for specific error messages related to the AI provider.
-- Ensure that the AI provider is correctly specified in your configuration file.
-- If using OpenAI or Anthropic, ensure that the respective API keys are valid and have the necessary permissions.
+**Solution:**
+- Run the command with the `--verbose` flag to get detailed logs:
+  ```bash
+  git-wiki-builder --verbose
+```bash
+- Check if the required files are present and correctly named.
 
-## 5. GitHub Actions Failures
+### 4.2. Incomplete Content
 
-### Issue: Workflow Fails to Trigger
+**Problem:** The generated wiki content is incomplete or missing sections.
 
-**Description**: The GitHub Actions workflow does not run as expected.
+**Solution:**
+- Ensure that your project includes all necessary documentation files.
+- Review the project structure to ensure it aligns with what Git Wiki Builder expects.
 
-**Solution**:
-- Ensure that the workflow file is correctly set up in `.github/workflows/wiki.yml`.
-- Verify that the `on` triggers are correctly configured to respond to changes in the specified branches and paths.
-- Check the Actions tab in your GitHub repository for any failed runs and review the logs for errors.
+## 5. Publishing Issues
 
-### Issue: Permissions Error
+### 5.1. Wiki Not Updating
 
-**Description**: The workflow encounters permission issues when trying to write to the wiki.
+**Problem:** Changes to the documentation do not reflect in the wiki.
 
-**Solution**:
-- Ensure that the GitHub token used in the workflow has `repo` and `wiki` permissions.
-- Check the repository settings to confirm that the wiki feature is enabled.
+**Solution:**
+- Ensure that the GitHub Actions workflow is set up correctly. Check the `.github/workflows/wiki.yml` file for proper configuration.
+- Verify that the workflow is triggered on relevant events (e.g., pushes to `main` branch).
 
-## 6. API Key Issues
+### 5.2. Permissions Error
 
-### Issue: Invalid API Key
+**Problem:** Users may encounter permission errors when trying to publish to the wiki.
 
-**Description**: Users may receive errors indicating that the API key is invalid.
+**Solution:**
+- Ensure that the GitHub token used has the necessary permissions (`repo` and `wiki`).
+- Check your repository settings to ensure that the wiki feature is enabled.
 
-**Solution**:
-- Double-check that the API key is correctly set in your environment variables.
-- Ensure that the API key has not expired or been revoked.
-- If using OpenAI or Anthropic, verify that the key has the necessary permissions for the requested operations.
+## 6. API and Authentication Issues
 
-## 7. Markdown Validation Errors
+### 6.1. API Key Not Found
 
-### Issue: Markdown Validation Fails
+**Problem:** Error indicating that the API key is missing.
 
-**Description**: The generated markdown fails validation checks.
+**Solution:**
+- Ensure that the `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` environment variable is set if using those AI providers.
 
-**Solution**:
-- Review the validation errors provided in the logs. Common issues include:
-  - Unclosed tags
-  - Incorrect syntax
-- If necessary, skip validation by using the `--skip-validation` flag during generation.
+### 6.2. Invalid GitHub Token
 
-## 8. Contact and Support
+**Problem:** The GitHub token is invalid or expired.
 
-If you continue to experience issues or have questions not covered in this document, please reach out for support:
+**Solution:**
+- Generate a new GitHub token with the necessary permissions and update the environment variable.
 
-- **GitHub Issues**: [Report Issues](https://github.com/example/git-wiki-builder/issues)
-- **GitHub Discussions**: [Join the Discussion](https://github.com/example/git-wiki-builder/discussions)
-- **Email Support**: [support@example.com](mailto:support@example.com)
+## 7. Markdown Validation Issues
+
+### 7.1. Validation Errors
+
+**Problem:** Errors related to markdown formatting during validation.
+
+**Solution:**
+- Review the error messages for specific issues.
+- Use a markdown linter or validator to check your markdown files for errors.
+
+### 7.2. Skipping Validation
+
+**Problem:** Users may want to skip markdown validation temporarily.
+
+**Solution:**
+- Use the `--skip-validation` flag when running the command:
+  ```bash
+  git-wiki-builder --skip-validation
+```bash
+
+## 8. Additional Resources
+
+- 📚 [Documentation Wiki](https://github.com/example/git-wiki-builder/wiki)
+- 🐛 [Report Issues](https://github.com/example/git-wiki-builder/issues)
+- 💬 [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions)
+- 📧 [Email Support](mailto:support@example.com)
 
 ---
 
-This **Known Issues** document aims to assist you in troubleshooting common problems with Git Wiki Builder. For more detailed information, please refer to the [Full Documentation](https://github.com/example/git-wiki-builder/wiki). Thank you for using Git Wiki Builder!
+If you encounter issues not covered in this document, please feel free to reach out for assistance. Your feedback helps us improve Git Wiki Builder for everyone!

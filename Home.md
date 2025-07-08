@@ -6,8 +6,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 
----
-
 ## 📚 Table of Contents
 
 - [🌟 Overview](#-overview)
@@ -23,24 +21,20 @@
 - [🆘 Support & Resources](#-support--resources)
 - [🌟 Examples](#-examples)
 
----
-
 ## 🌟 Overview
 
 Git Wiki Builder transforms your project's README, documentation files, and code structure into a comprehensive, well-organized GitHub Wiki using AI. It analyzes your project intelligently and generates professional documentation that follows industry best practices.
 
 ### ✨ Key Benefits
 
-- **🤖 AI-Powered**: Uses GitHub's hosted AI models (free for public repos) to generate high-quality content
-- **🚀 Zero Configuration**: Works out-of-the-box with sensible defaults
-- **⚡ Automated**: Integrates seamlessly with GitHub Actions for continuous documentation
-- **📚 Comprehensive**: Creates complete wiki structure with multiple sections
-- **🎯 Intelligent**: Analyzes your project to detect APIs, Docker, tests, and more
-- **✅ Quality Assured**: Built-in markdown validation and auto-fixing
-- **🔧 Customizable**: Flexible prompts and configuration options
-- **💰 Cost-Effective**: Uses free GitHub Models for public repositories
-
----
+- **🤖 AI-Powered**: Uses GitHub's hosted AI models (free for public repos) to generate high-quality content.
+- **🚀 Zero Configuration**: Works out-of-the-box with sensible defaults.
+- **⚡ Automated**: Integrates seamlessly with GitHub Actions for continuous documentation.
+- **📚 Comprehensive**: Creates complete wiki structure with multiple sections.
+- **🎯 Intelligent**: Analyzes your project to detect APIs, Docker, tests, and more.
+- **✅ Quality Assured**: Built-in markdown validation and auto-fixing.
+- **🔧 Customizable**: Flexible prompts and configuration options.
+- **💰 Cost-Effective**: Uses free GitHub Models for public repositories.
 
 ## 🚀 Quick Start
 
@@ -111,37 +105,33 @@ jobs:
 
 3. **Your wiki is ready!** 🎉
   - Visit `https://github.com/yourusername/yourrepo/wiki`
-  - Wiki updates automatically when you modify README.md, docs/, or source code
-
----
+  - Wiki updates automatically when you modify README.md, docs/, or source code.
 
 ## 🎯 Why Git Wiki Builder?
 
 ### Traditional Documentation Problems
 
-- ❌ Manual wiki creation is time-consuming
-- ❌ Documentation gets outdated quickly  
-- ❌ Inconsistent structure across projects
-- ❌ Requires dedicated technical writers
-- ❌ Hard to maintain comprehensive coverage
+- ❌ Manual wiki creation is time-consuming.
+- ❌ Documentation gets outdated quickly.  
+- ❌ Inconsistent structure across projects.
+- ❌ Requires dedicated technical writers.
+- ❌ Hard to maintain comprehensive coverage.
 
 ### Git Wiki Builder Solutions
 
-- ✅ **Automated Generation**: AI creates content from your existing files
-- ✅ **Always Up-to-Date**: Regenerates on every code change
-- ✅ **Consistent Structure**: Professional, standardized wiki layout
-- ✅ **Developer-Friendly**: Works with your existing workflow
-- ✅ **Comprehensive Coverage**: Analyzes entire project structure
+- ✅ **Automated Generation**: AI creates content from your existing files.
+- ✅ **Always Up-to-Date**: Regenerates on every code change.
+- ✅ **Consistent Structure**: Professional, standardized wiki layout.
+- ✅ **Developer-Friendly**: Works with your existing workflow.
+- ✅ **Comprehensive Coverage**: Analyzes entire project structure.
 
 ### Perfect For
 
-- 🔧 **Open Source Projects**: Professional documentation attracts contributors
-- 🏢 **Enterprise Teams**: Consistent documentation across all repositories  
-- 📚 **API Projects**: Automatic API documentation generation
-- 🚀 **Startups**: Professional appearance without dedicated resources
-- 👨‍🎓 **Learning Projects**: Well-documented code for portfolios
-
----
+- 🔧 **Open Source Projects**: Professional documentation attracts contributors.
+- 🏢 **Enterprise Teams**: Consistent documentation across all repositories.  
+- 📚 **API Projects**: Automatic API documentation generation.
+- 🚀 **Startups**: Professional appearance without dedicated resources.
+- 👨‍🎓 **Learning Projects**: Well-documented code for portfolios.
 
 ## 🛠️ Advanced Usage
 
@@ -218,8 +208,6 @@ api_reference: |
 
 Use with: `git-wiki-builder --prompt-file custom-prompts.yml`
 
----
-
 ## 📊 Supported Project Types
 
 Git Wiki Builder works with **any project** but provides enhanced support for:
@@ -232,8 +220,6 @@ Git Wiki Builder works with **any project** but provides enhanced support for:
 | **APIs** | OpenAPI specs, endpoint documentation |
 | **CI/CD** | GitHub Actions, deployment pipelines |
 | **Databases** | Schema documentation, migrations |
-
----
 
 ## 🔧 Command Line Options
 
@@ -251,9 +237,7 @@ Options:
   --verbose                    Enable detailed logging
   --skip-validation            Skip markdown validation
   --help                       Show help message
-```text
-
----
+```json
 
 ## 🌍 Environment Variables
 
@@ -264,17 +248,13 @@ Options:
 | `OPENAI_API_KEY` | OpenAI API key | Only for OpenAI provider |
 | `ANTHROPIC_API_KEY` | Anthropic API key | Only for Anthropic provider |
 
----
-
 ## 🔍 How It Works
 
-1. **📖 Analysis**: Scans README, docs/, and source code
-2. **🧠 AI Generation**: Uses AI to create comprehensive content
-3. **✅ Validation**: Validates and fixes markdown formatting
-4. **📤 Publishing**: Commits to GitHub Wiki repository
-5. **🔄 Automation**: Repeats on every relevant change
-
----
+1. **📖 Analysis**: Scans README, docs/, and source code.
+2. **🧠 AI Generation**: Uses AI to create comprehensive content.
+3. **✅ Validation**: Validates and fixes markdown formatting.
+4. **📤 Publishing**: Commits to GitHub Wiki repository.
+5. **🔄 Automation**: Repeats on every relevant change.
 
 ## 🤝 Contributing
 
@@ -289,13 +269,9 @@ pip install -e ".[dev]"
 pytest
 ```python
 
----
-
 ## 📄 License
 
 MIT License - see [LICENSE](LICENSE) file for details.
-
----
 
 ## 🆘 Support & Resources
 
@@ -303,8 +279,6 @@ MIT License - see [LICENSE](LICENSE) file for details.
 - 🐛 [Report Issues](https://github.com/example/git-wiki-builder/issues)
 - 💬 [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions)
 - 📧 [Email Support](mailto:support@example.com)
-
----
 
 ## 🌟 Examples
 
@@ -318,4 +292,3 @@ See Git Wiki Builder in action:
 **⭐ Star this repository if Git Wiki Builder helps your project!**
 
 Made with ❤️ for the developer community
-

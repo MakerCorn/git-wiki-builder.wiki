@@ -1,50 +1,60 @@
 # Git Wiki Builder API Documentation
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Authentication](#authentication)
+- [Endpoints](#endpoints)
+  - [Generate Wiki](#generate-wiki)
+  - [Get Wiki Status](#get-wiki-status)
+- [Request/Response Examples](#requestresponse-examples)
+- [Error Handling](#error-handling)
+- [Rate Limiting](#rate-limiting)
+- [SDK/Client Library](#sdkclient-library)
+- [Interactive Examples](#interactive-examples)
+- [Versioning](#versioning)
+- [Links to Code Examples](#links-to-code-examples)
+
 ## Overview
 
-The **Git Wiki Builder API** provides a powerful interface for generating and managing GitHub wikis for your projects. This API leverages AI to create comprehensive documentation from your existing project files, ensuring that your wiki is always up-to-date and well-structured.
+The **Git Wiki Builder API** allows developers to automate the generation of GitHub Wikis using AI. The API provides endpoints to generate wiki content based on existing project files and configurations, ensuring that documentation is always up-to-date and well-structured.
 
-### Architecture
+## Architecture
 
-The API is designed to interact with your GitHub repository and utilize AI models to analyze your project structure and generate documentation. The core components include:
-
-- **Content Analyzer**: Scans your project files for relevant information.
-- **AI Client**: Interfaces with AI models to generate content.
-- **Validator**: Ensures that the generated markdown is valid and well-structured.
-- **Publisher**: Commits the generated content to the GitHub wiki.
+The Git Wiki Builder is designed with a modular architecture that includes:
+- **Content Analyzer**: Scans the project to identify documentation needs.
+- **AI Client**: Interacts with AI models to generate content.
+- **Validator**: Ensures that the generated markdown adheres to formatting standards.
+- **Publisher**: Commits the generated content to the GitHub Wiki.
 
 ## Authentication
 
-To use the Git Wiki Builder API, you need to authenticate using a GitHub Personal Access Token. This token must have the following scopes:
+To use the Git Wiki Builder API, you need to authenticate using a GitHub Personal Access Token (PAT) with the following scopes:
+- `repo` (for repository access)
+- `wiki` (for wiki access)
 
-- `repo`: Grants access to the repository.
-- `wiki`: Allows the creation and modification of wiki pages.
+### Example of Setting Up Authentication
 
-### Environment Variables
+```bash
+export GITHUB_TOKEN="your_github_token"
+```bash
 
-| Variable         | Description                          | Required |
-|------------------|--------------------------------------|----------|
-| `GITHUB_TOKEN`   | GitHub personal access token         | Yes      |
-| `GITHUB_REPOSITORY` | Repository in the format `owner/repo` | Yes      |
+## Endpoints
 
-## API Endpoints
+### Generate Wiki
 
-### 1. Generate Wiki Documentation
+- **Endpoint**: `/api/generate`
+- **Method**: `POST`
+- **Description**: Generates the wiki documentation based on the project's README and other relevant files.
 
-**Endpoint**: `/generate`
+#### Parameters
 
-**Method**: `POST`
-
-**Description**: Generates the wiki documentation based on the current state of the repository.
-
-#### Request Parameters
-
-| Parameter         | Type   | Description                                     | Required |
-|-------------------|--------|-------------------------------------------------|----------|
-| `ai_provider`     | string | The AI provider to use (e.g., `github`, `openai`, `anthropic`) | No       |
-| `ai_model`        | string | The specific AI model to use (default: `gpt-4o-mini`) | No       |
-| `dry_run`         | boolean| If true, generates the documentation without publishing it | No       |
-| `output_dir`      | string | Local directory to save generated files (if `dry_run` is true) | No       |
+| Parameter       | Type   | Required | Description                                      |
+|------------------|--------|----------|--------------------------------------------------|
+| `repo_path`      | string | Yes      | Path to the repository.                          |
+| `config_file`    | string | No       | Path to a custom configuration file.             |
+| `prompt_file`    | string | No       | Path to a custom prompts file.                   |
 
 #### Response
 
@@ -52,42 +62,22 @@ To use the Git Wiki Builder API, you need to authenticate using a GitHub Persona
 - **Body**:
 ```json
 {
-  "message": "Wiki documentation generated successfully.",
-  "output_dir": "./wiki-output",
-  "files": [
-    "Home.md",
-    "Getting_Started.md",
-    "User_Guide.md"
-  ]
+  "message": "Wiki generated successfully.",
+  "wiki_url": "https://github.com/yourusername/yourrepo/wiki"
 }
 ```javascript
 
-#### Example Request
+### Get Wiki Status
 
-```bash
-curl -X POST https://api.example.com/generate \
--H "Authorization: token YOUR_GITHUB_TOKEN" \
--H "Content-Type: application/json" \
--d '{
-  "ai_provider": "github",
-  "dry_run": true,
-  "output_dir": "./wiki-preview"
-}'
-```text
+- **Endpoint**: `/api/status`
+- **Method**: `GET`
+- **Description**: Retrieves the current status of the wiki generation process.
 
-### 2. Validate Markdown
+#### Parameters
 
-**Endpoint**: `/validate`
-
-**Method**: `POST`
-
-**Description**: Validates the generated markdown files for formatting issues.
-
-#### Request Parameters
-
-| Parameter         | Type   | Description                                     | Required |
-|-------------------|--------|-------------------------------------------------|----------|
-| `files`           | array  | List of markdown files to validate              | Yes      |
+| Parameter       | Type   | Required | Description                                      |
+|------------------|--------|----------|--------------------------------------------------|
+| `repo_path`      | string | Yes      | Path to the repository.                          |
 
 #### Response
 
@@ -95,162 +85,106 @@ curl -X POST https://api.example.com/generate \
 - **Body**:
 ```json
 {
-  "valid": true,
-  "errors": []
+  "status": "success",
+  "last_generated": "2023-10-01T12:00:00Z",
+  "next_run": "2023-10-02T12:00:00Z"
 }
-```javascript
-
-#### Example Request
-
 ```bash
-curl -X POST https://api.example.com/validate \
--H "Authorization: token YOUR_GITHUB_TOKEN" \
+
+## Request/Response Examples
+
+### Generate Wiki Example
+
+**Request**:
+```bash
+curl -X POST https://api.example.com/api/generate \
+-H "Authorization: token $GITHUB_TOKEN" \
 -H "Content-Type: application/json" \
 -d '{
-  "files": ["Home.md", "User_Guide.md"]
+  "repo_path": "/path/to/repo",
+  "config_file": ".git-wiki-builder.yml",
+  "prompt_file": "custom-prompts.yml"
 }'
 ```javascript
 
-### 3. Publish Wiki
-
-**Endpoint**: `/publish`
-
-**Method**: `POST`
-
-**Description**: Publishes the generated documentation to the GitHub wiki.
-
-#### Request Parameters
-
-| Parameter         | Type   | Description                                     | Required |
-|-------------------|--------|-------------------------------------------------|----------|
-| `commit_message`  | string | Commit message for the wiki update              | Yes      |
-
-#### Response
-
-- **Status Code**: `200 OK`
-- **Body**:
+**Response**:
 ```json
 {
-  "message": "Wiki published successfully.",
-  "commit_url": "https://github.com/owner/repo/wiki/commit/123456"
+  "message": "Wiki generated successfully.",
+  "wiki_url": "https://github.com/yourusername/yourrepo/wiki"
 }
 ```javascript
 
-#### Example Request
+### Get Wiki Status Example
 
+**Request**:
 ```bash
-curl -X POST https://api.example.com/publish \
--H "Authorization: token YOUR_GITHUB_TOKEN" \
--H "Content-Type: application/json" \
--d '{
-  "commit_message": "Update wiki documentation"
-}'
+curl -X GET https://api.example.com/api/status?repo_path=/path/to/repo \
+-H "Authorization: token $GITHUB_TOKEN"
 ```javascript
+
+**Response**:
+```json
+{
+  "status": "success",
+  "last_generated": "2023-10-01T12:00:00Z",
+  "next_run": "2023-10-02T12:00:00Z"
+}
+```json
 
 ## Error Handling
 
-The API returns standard HTTP status codes to indicate the success or failure of a request. Common status codes include:
+The API provides standardized error responses to help developers troubleshoot issues.
 
-- `200 OK`: The request was successful.
-- `400 Bad Request`: The request was malformed or missing required parameters.
-- `401 Unauthorized`: Authentication failed or token is invalid.
-- `403 Forbidden`: The token does not have sufficient permissions.
-- `404 Not Found`: The requested resource could not be found.
-- `500 Internal Server Error`: An unexpected error occurred on the server.
+### Common Error Responses
 
-### Example Error Response
-
-```json
-{
-  "error": "Invalid request",
-  "details": "The 'ai_provider' parameter is required."
-}
-```python
+| Status Code | Error Message                          | Description                                      |
+|-------------|----------------------------------------|--------------------------------------------------|
+| `400 Bad Request` | "Invalid parameters."               | The request parameters are missing or incorrect. |
+| `401 Unauthorized` | "Authentication failed."          | Invalid or missing GitHub token.                 |
+| `404 Not Found` | "Repository not found."              | The specified repository does not exist.         |
+| `500 Internal Server Error` | "An unexpected error occurred." | An error occurred on the server.                  |
 
 ## Rate Limiting
 
-The API is subject to GitHub's rate limiting policies. Ensure that you manage your requests to avoid hitting the rate limit. For more information on GitHub's rate limits, refer to the [GitHub API documentation](https://docs.github.com/en/rest/overview/resources-in-the-rest-api#rate-limiting).
+The Git Wiki Builder API is subject to GitHub's rate limits. Ensure that your application handles rate limiting gracefully by checking the response headers for `X-RateLimit-Remaining` and `X-RateLimit-Reset`.
 
 ## SDK/Client Library
 
-To simplify interactions with the Git Wiki Builder API, you can use the following Python SDK:
-
-### Installation
-
-```bash
-pip install git-wiki-builder-sdk
-```python
-
-### Example Usage
-
-```python
-from git_wiki_builder_sdk import GitWikiBuilder
-
-# Initialize the client
-
-client = GitWikiBuilder(github_token='YOUR_GITHUB_TOKEN', repository='owner/repo')
-
-# Generate wiki documentation
-
-response = client.generate(ai_provider='github', dry_run=True)
-print(response)
-
-# Validate markdown files
-
-validation_response = client.validate(files=['Home.md', 'User_Guide.md'])
-print(validation_response)
-
-# Publish the wiki
-
-publish_response = client.publish(commit_message='Update wiki documentation')
-print(publish_response)
-```bash
+Currently, there is no official SDK for Git Wiki Builder. However, you can use the provided API endpoints with any HTTP client in your preferred programming language.
 
 ## Interactive Examples
 
-You can test the API endpoints using tools like [Postman](https://www.postman.com/) or [cURL](https://curl.se/). Below are some example cURL commands for quick testing:
+You can use the following curl commands to interact with the API:
 
-### Generate Wiki Documentation
+### Generate Wiki
 
 ```bash
-curl -X POST https://api.example.com/generate \
--H "Authorization: token YOUR_GITHUB_TOKEN" \
+curl -X POST https://api.example.com/api/generate \
+-H "Authorization: token $GITHUB_TOKEN" \
 -H "Content-Type: application/json" \
 -d '{
-  "ai_provider": "github"
+  "repo_path": "/path/to/repo"
 }'
 ```javascript
 
-### Validate Markdown
+### Get Wiki Status
 
 ```bash
-curl -X POST https://api.example.com/validate \
--H "Authorization: token YOUR_GITHUB_TOKEN" \
--H "Content-Type: application/json" \
--d '{
-  "files": ["Home.md"]
-}'
-```javascript
+curl -X GET https://api.example.com/api/status?repo_path=/path/to/repo \
+-H "Authorization: token $GITHUB_TOKEN"
+```python
 
-### Publish Wiki
+## Versioning
 
-```bash
-curl -X POST https://api.example.com/publish \
--H "Authorization: token YOUR_GITHUB_TOKEN" \
--H "Content-Type: application/json" \
--d '{
-  "commit_message": "Initial wiki publish"
-}'
-```javascript
+The Git Wiki Builder API follows semantic versioning. The current version is `1.0.0`. Breaking changes will be documented in the release notes.
 
-## Versioning and Backwards Compatibility
+## Links to Code Examples
 
-The Git Wiki Builder API follows semantic versioning. Breaking changes will be documented in the release notes, and backward compatibility will be maintained for minor and patch versions.
-
-## Code Examples
-
-For more detailed code examples and usage scenarios, please refer to the [Git Wiki Builder GitHub Repository](https://github.com/example/git-wiki-builder).
+- [Git Wiki Builder GitHub Repository](https://github.com/example/git-wiki-builder)
+- [Example Python Project](https://github.com/example/python-project/wiki)
+- [Example Node.js API](https://github.com/example/nodejs-api/wiki)
 
 ---
 
-This documentation provides a comprehensive overview of the Git Wiki Builder API, covering all essential aspects for developers to effectively utilize the API for generating and managing GitHub wikis.
+This documentation provides a comprehensive overview of the Git Wiki Builder API, including its architecture, endpoints, authentication, and usage examples. For further assistance, please refer to the [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions) or [Report Issues](https://github.com/example/git-wiki-builder/issues).

@@ -70,12 +70,12 @@ pip install -e ".[dev]"
 
 ### Environment Variables
 
-| Variable                | Description                                   | Required                      |
-|-------------------------|-----------------------------------------------|-------------------------------|
-| `OPENAI_API_KEY`       | OpenAI API key for GPT models                 | Yes (if using OpenAI)        |
-| `ANTHROPIC_API_KEY`    | Anthropic API key for Claude models           | Yes (if using Anthropic)     |
-| `GITHUB_TOKEN`          | GitHub personal access token                   | Yes (for publishing)         |
-| `GITHUB_REPOSITORY`     | Repository in format `owner/repo`            | Yes (for publishing)         |
+| Variable              | Description                                  | Required                        |
+|-----------------------|----------------------------------------------|---------------------------------|
+| `OPENAI_API_KEY`     | OpenAI API key for GPT models                | Yes (if using OpenAI)          |
+| `ANTHROPIC_API_KEY`  | Anthropic API key for Claude models          | Yes (if using Anthropic)       |
+| `GITHUB_TOKEN`        | GitHub personal access token                 | Yes (for publishing)           |
+| `GITHUB_REPOSITORY`   | Repository in format `owner/repo`           | Yes (for publishing)           |
 
 ### Configuration File
 
@@ -360,6 +360,8 @@ cd my-python-project
 export OPENAI_API_KEY="sk-..."
 export GITHUB_TOKEN="ghp_..."
 export GITHUB_REPOSITORY="username/my-python-project"
+
+# Generate wiki
 
 git-wiki-builder --verbose
 ```python

@@ -18,67 +18,81 @@
 
 ## Project Overview
 
-**Git Wiki Builder** is an AI-powered GitHub Wiki generator that automatically creates comprehensive documentation for your projects. It analyzes your project intelligently and generates professional documentation that follows industry best practices.
+**Git Wiki Builder** is an AI-powered tool designed to automate the creation of comprehensive documentation for GitHub projects. It intelligently analyzes project files and generates a structured GitHub Wiki, ensuring that documentation remains up-to-date and consistent.
+
+---
 
 ## Development Environment Setup
 
-To set up your development environment for Git Wiki Builder, follow these steps:
+### Prerequisites
 
-1. **Clone the Repository**:
+- Python 3.8 or higher
+- Git
+- pip (Python package installer)
+
+### Installation Steps
+
+1. **Clone the Repository**
    ```bash
    git clone https://github.com/example/git-wiki-builder.git
    cd git-wiki-builder
 ```python
 
-2. **Create a Virtual Environment** (optional but recommended):
+2. **Create a Virtual Environment**
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows use `venv\Scripts\activate`
 ```python
 
-3. **Install Dependencies**:
+3. **Install Dependencies**
    ```bash
    pip install -e ".[dev]"
 ```python
 
-4. **Set Up Environment Variables**:
-   Create a `.env` file in the root of your project and add the following variables:
-   ```env
+4. **Set Up Environment Variables**
+   Create a `.env` file in the project root and add the following:
+   ```plaintext
    OPENAI_API_KEY=your-openai-api-key
    GITHUB_TOKEN=your-github-token
    GITHUB_REPOSITORY=owner/repo-name
 ```python
 
+---
+
 ## Coding Standards and Guidelines
 
-- **Language**: Python 3.8+
-- **Style Guide**: Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) for Python code style.
-- **Docstrings**: Use [Google style](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings) for docstrings.
-- **Type Hinting**: Use type hints for function signatures to improve code readability and maintainability.
+### Style Guide
 
-### Example of a Function with Docstring and Type Hinting
+- Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) for Python code style.
+- Use 4 spaces per indentation level.
+- Keep lines under 79 characters.
+- Use meaningful variable and function names.
 
+### Documentation
+
+- Use docstrings for all public modules, functions, and classes.
+- Follow the [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html) for docstring format.
+
+### Commit Messages
+
+- Use the following format for commit messages:
 ```python
-def add(a: int, b: int) -> int:
-    """Add two integers.
+  [type]: [subject]
 
-    Args:
-        a (int): The first integer.
-        b (int): The second integer.
+  [body]
+```css
+  - **Type**: feat, fix, docs, style, refactor, perf, test, chore
+  - **Subject**: Short summary of the change
+  - **Body**: Detailed explanation (optional)
 
-    Returns:
-        int: The sum of a and b.
-    """
-    return a + b
-```text
+---
 
 ## Project Structure and Architecture
 
-The project follows a modular structure. Below is the directory layout and a brief description of each component:
+### Directory Structure
 
 ```yaml
 git-wiki-builder/
-│
 ├── src/
 │   └── git_wiki_builder/
 │       ├── __init__.py
@@ -91,59 +105,65 @@ git-wiki-builder/
 │       ├── publisher.py
 │       ├── utils.py
 │       ├── validator.py
-│       └── tests/
-│           └── test_*.py
-│
+│       └── ...
+├── tests/
+│   ├── test_generator.py
+│   ├── test_validator.py
+│   └── ...
 ├── .github/
 │   └── workflows/
 │       └── wiki.yml
-│
 ├── .env
 ├── .gitignore
 ├── LICENSE
-└── README.md
-```bash
+├── README.md
+└── setup.py
+```javascript
 
-### Key Components
+### Architecture Overview
 
-- **`src/git_wiki_builder/`**: Contains the main application code.
-- **`tests/`**: Contains unit tests for the application.
-- **`config.py`**: Configuration settings for the application.
-- **`cli.py`**: Command-line interface for interacting with the application.
+- **Modules**: Each module in `src/git_wiki_builder/` is responsible for a specific functionality such as configuration management, content generation, and validation.
+- **CLI**: The `cli.py` module provides command-line interface functionality for user interaction.
+- **AI Integration**: The `ai_client.py` module handles interactions with AI models for content generation.
+
+---
 
 ## Testing Procedures
 
-To run tests, follow these steps:
+### Running Tests
 
-1. **Install Testing Dependencies**:
+1. **Install Testing Dependencies**
    ```bash
    pip install pytest
 ```python
 
-2. **Run Tests**:
+2. **Run Tests**
    ```bash
-   pytest
-```python
+   pytest tests/
+```javascript
 
-3. **Test Coverage** (optional):
-   Install coverage tool:
-   ```bash
-   pip install coverage
-```python
-   Run coverage:
-   ```bash
-   coverage run -m pytest
-   coverage report
-```python
+### Writing Tests
+
+- Place tests in the `tests/` directory.
+- Use descriptive names for test functions.
+- Follow the Arrange-Act-Assert pattern for structuring tests.
+
+---
 
 ## CI/CD Pipeline
 
-Git Wiki Builder uses GitHub Actions for CI/CD. The pipeline is defined in `.github/workflows/wiki.yml`. It triggers on pushes to the main branches and runs the following steps:
+### GitHub Actions
 
-1. **Checkout Code**: Uses the `actions/checkout` action to pull the latest code.
-2. **Set Up Python**: Uses the `actions/setup-python` action to configure the Python environment.
-3. **Install Dependencies**: Installs the Git Wiki Builder package.
-4. **Generate Wiki**: Runs the `git-wiki-builder` command to generate the wiki.
+The CI/CD pipeline is configured using GitHub Actions. The workflow file is located at `.github/workflows/wiki.yml`.
+
+### Workflow Overview
+
+- **Triggers**: The workflow is triggered on pushes to the `main` or `master` branches and on pull requests.
+- **Steps**:
+  1. Checkout the repository.
+  2. Set up Python.
+  3. Install dependencies.
+  4. Run the `git-wiki-builder` command to generate the wiki.
 
 ### Example Workflow Configuration
 
@@ -171,71 +191,101 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
 ```python
 
+---
+
 ## Contribution Guidelines
 
-We welcome contributions! Please follow these guidelines:
+### How to Contribute
 
-1. **Fork the Repository**: Create your own fork of the repository.
-2. **Create a Feature Branch**: Use a descriptive name for your branch.
+1. **Fork the Repository**: Create a personal copy of the repository.
+2. **Create a Feature Branch**:
    ```bash
    git checkout -b feature/your-feature-name
 ```bash
-3. **Make Your Changes**: Implement your feature or fix.
-4. **Commit Your Changes**: Write clear and concise commit messages.
+3. **Make Changes**: Implement your feature or fix.
+4. **Commit Your Changes**:
    ```bash
-   git commit -m "Add feature: your feature description"
+   git commit -m "feat: add new feature"
 ```bash
 5. **Push to Your Fork**:
    ```bash
    git push origin feature/your-feature-name
 ```bash
-6. **Create a Pull Request**: Submit a pull request to the main repository.
+6. **Create a Pull Request**: Submit your changes for review.
 
-## Debugging and Troubleshooting Tips
+### Code of Conduct
 
-- **Verbose Logging**: Use the `--verbose` flag to enable detailed logging when running commands.
-- **Dry Run**: Use the `--dry-run` option to simulate the wiki generation without publishing changes.
-- **Check Logs**: Review the GitHub Actions logs for errors during CI/CD runs.
-
-### Common Issues
-
-- **API Key Not Found**: Ensure that environment variables are set correctly.
-- **Wiki Not Generating**: Check if the wiki feature is enabled in your GitHub repository settings.
-
-## Build and Release Processes
-
-1. **Versioning**: Follow [Semantic Versioning](https://semver.org/) for versioning releases.
-2. **Release Process**:
-  - Update the version in `setup.py`.
-  - Commit changes and push to the main branch.
-  - Create a GitHub release through the GitHub UI or CLI.
-
-### Example of Updating Version in `setup.py`
-
-```python
-setup(
-    name='git-wiki-builder',
-    version='1.0.0',  # Update this version
-    ...
-)
-```css
-
-## Code Review Procedures
-
-- **Pull Request Reviews**: All pull requests must be reviewed by at least one other contributor.
-- **Review Checklist**:
-  - Code adheres to style guidelines.
-  - Tests are included or updated.
-  - Documentation is updated if necessary.
-  - No critical issues or bugs.
-
-## Development Tools
-
-- **Code Editor**: Use any code editor of your choice (e.g., Visual Studio Code, PyCharm).
-- **Version Control**: Git for version control.
-- **CI/CD**: GitHub Actions for continuous integration and deployment.
-- **Testing**: Pytest for running tests and coverage analysis.
+Please adhere to our [Code of Conduct](CODE_OF_CONDUCT.md) while contributing.
 
 ---
 
-This documentation serves as a comprehensive guide for developers contributing to the Git Wiki Builder project. For any further questions or clarifications, feel free to reach out via GitHub Discussions or Issues. Happy coding!
+## Debugging and Troubleshooting Tips
+
+### Common Issues
+
+- **Environment Variable Errors**: Ensure all required environment variables are set in your `.env` file.
+- **Dependency Issues**: If you encounter issues with dependencies, try reinstalling them:
+  ```bash
+  pip install -e ".[dev]"
+```python
+
+### Debugging Commands
+
+- Use verbose mode to get detailed logs:
+  ```bash
+  git-wiki-builder --verbose
+```bash
+
+---
+
+## Build and Release Processes
+
+### Building the Project
+
+To build the project for distribution, use:
+```bash
+python setup.py sdist bdist_wheel
+```python
+
+### Releasing
+
+1. **Create a Release Tag**:
+   ```bash
+   git tag -a v1.0.0 -m "Release version 1.0.0"
+   git push origin v1.0.0
+```bash
+
+2. **Publish to PyPI**:
+   ```bash
+   twine upload dist/*
+```bash
+
+---
+
+## Code Review Procedures
+
+### Review Process
+
+1. **Pull Request Review**: All pull requests should be reviewed by at least one other contributor.
+2. **Review Criteria**:
+  - Code quality and adherence to style guidelines.
+  - Proper documentation and tests.
+  - No breaking changes without proper versioning.
+
+### Tools
+
+- Use GitHub's built-in review tools to comment and approve changes.
+
+---
+
+## Development Tools
+
+- **Code Editor**: [Visual Studio Code](https://code.visualstudio.com/)
+- **Version Control**: [Git](https://git-scm.com/)
+- **Testing Framework**: [pytest](https://docs.pytest.org/en/stable/)
+- **CI/CD**: [GitHub Actions](https://github.com/features/actions)
+- **Package Management**: [pip](https://pip.pypa.io/en/stable/)
+
+---
+
+This documentation serves as a comprehensive guide for developers working on the Git Wiki Builder project. For further assistance, please refer to the project's [GitHub Issues](https://github.com/example/git-wiki-builder/issues) or [Discussions](https://github.com/example/git-wiki-builder/discussions).

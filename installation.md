@@ -2,12 +2,12 @@
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
+- [Overview](#overview)
 - [System Requirements](#system-requirements)
 - [Installation Methods](#installation-methods)
   - [1. Install via pip](#1-install-via-pip)
   - [2. Install via conda](#2-install-via-conda)
-  - [3. Install from source](#3-install-from-source)
+  - [3. Install from Source](#3-install-from-source)
 - [Platform-Specific Instructions](#platform-specific-instructions)
   - [Windows](#windows)
   - [macOS](#macos)
@@ -17,21 +17,21 @@
 - [Troubleshooting Common Installation Issues](#troubleshooting-common-installation-issues)
 - [Related Documentation](#related-documentation)
 
-## Project Overview
+## Overview
 
-**Git Wiki Builder** is an AI-powered tool that automatically generates comprehensive documentation for your projects, transforming your README and code structure into a well-organized GitHub Wiki.
+Git Wiki Builder is an AI-powered tool that automates the creation of comprehensive documentation for your projects by transforming your project's README, documentation files, and code structure into a well-organized GitHub Wiki.
 
 ## System Requirements
 
 - **Python**: Version 3.8 or higher
 - **Operating System**: Windows, macOS, or Linux
-- **Internet Connection**: Required for package installation and AI model access
+- **Internet Connection**: Required for downloading dependencies and using AI models
 
 ## Installation Methods
 
 ### 1. Install via pip
 
-The recommended method for installing Git Wiki Builder is through `pip`, the Python package manager.
+The recommended method for installing Git Wiki Builder is through pip, the Python package manager.
 
 ```bash
 pip install git-wiki-builder
@@ -39,7 +39,7 @@ pip install git-wiki-builder
 
 ### 2. Install via conda
 
-If you prefer using `conda`, you can create a new environment and install Git Wiki Builder as follows:
+If you prefer using conda, you can install Git Wiki Builder in a conda environment.
 
 ```bash
 conda create -n git-wiki-builder python=3.11
@@ -47,7 +47,7 @@ conda activate git-wiki-builder
 pip install git-wiki-builder
 ```python
 
-### 3. Install from source
+### 3. Install from Source
 
 To install Git Wiki Builder from the source code, follow these steps:
 
@@ -62,8 +62,12 @@ pip install -e .
 ### Windows
 
 1. Open Command Prompt or PowerShell.
-2. Ensure Python and pip are installed and added to your PATH.
-3. Run the installation command:
+2. Ensure Python and pip are installed. You can verify this by running:
+   ```bash
+   python --version
+   pip --version
+```python
+3. Install Git Wiki Builder using pip:
    ```bash
    pip install git-wiki-builder
 ```python
@@ -71,91 +75,99 @@ pip install -e .
 ### macOS
 
 1. Open Terminal.
-2. Ensure Python and pip are installed. You can install them via Homebrew if needed:
+2. Ensure Python and pip are installed. You can verify this by running:
    ```bash
-   brew install python
+   python3 --version
+   pip3 --version
 ```python
-3. Run the installation command:
+3. Install Git Wiki Builder using pip:
    ```bash
-   pip install git-wiki-builder
+   pip3 install git-wiki-builder
 ```python
 
 ### Linux
 
 1. Open Terminal.
-2. Ensure Python and pip are installed. You can install them using your package manager, for example:
+2. Ensure Python and pip are installed. You can verify this by running:
    ```bash
-   sudo apt update
-   sudo apt install python3 python3-pip
+   python3 --version
+   pip3 --version
 ```python
-3. Run the installation command:
+3. Install Git Wiki Builder using pip:
    ```bash
-   pip install git-wiki-builder
+   pip3 install git-wiki-builder
 ```python
 
 ## Dependency Installation
 
-Git Wiki Builder has the following dependencies that will be automatically installed when you install the package:
-
-- `requests`
-- `openai`
-- `anthropic`
-- `rich`
-- `pyyaml`
-- `python-dotenv`
-- `jinja2`
-- `gitpython`
+Git Wiki Builder has several dependencies that will be installed automatically when you install the package. These include:
 - `click`
+- `anthropic`
 - `pathspec`
+- `rich`
+- `jinja2`
+- `requests`
+- `python-dotenv`
+- `pyyaml`
+- `gitpython`
+- `openai`
 
-These dependencies are essential for the functionality of Git Wiki Builder.
+If you encounter issues with specific dependencies, you can install them manually using pip:
+
+```bash
+pip install <dependency-name>
+```python
 
 ## Verification Steps
 
-After installation, you can verify that Git Wiki Builder is installed correctly by checking its version:
+After installation, you can verify that Git Wiki Builder is installed correctly by running:
 
 ```bash
-git-wiki-builder --version
+git-wiki-builder --help
 ```python
 
-If the installation was successful, you should see the version number of Git Wiki Builder.
+This command should display the help information for Git Wiki Builder, confirming that the installation was successful.
 
 ## Troubleshooting Common Installation Issues
 
-### Issue 1: `pip` command not found
+### 1. Python or pip not found
 
-**Solution**: Ensure that Python and pip are installed and added to your system's PATH. You can verify this by running:
-```bash
-python --version
-pip --version
-```python
+If you receive an error indicating that Python or pip is not found, ensure that Python is installed and added to your system's PATH. You can download Python from [python.org](https://www.python.org/downloads/).
 
-### Issue 2: Permission denied during installation
+### 2. Permission Denied Errors
 
-**Solution**: Try running the installation command with elevated permissions:
+If you encounter permission errors while installing packages, try running the installation command with elevated privileges:
+
 ```bash
 
-# For Linux or macOS
+# Windows
+
+pip install git-wiki-builder --user
+
+# macOS/Linux
 
 sudo pip install git-wiki-builder
-
-# For Windows, run Command Prompt as Administrator
-
 ```python
 
-### Issue 3: Missing dependencies
+### 3. Dependency Installation Errors
 
-**Solution**: If you encounter errors related to missing dependencies, ensure that all required packages are installed. You can manually install them using:
+If you face issues with specific dependencies, try upgrading pip and reinstalling:
+
 ```bash
-pip install requests openai anthropic rich pyyaml python-dotenv jinja2 gitpython click pathspec
+pip install --upgrade pip
+pip install git-wiki-builder
 ```python
+
+### 4. Environment Issues
+
+If you are using virtual environments, ensure that your environment is activated before running the installation commands.
 
 ## Related Documentation
 
 - [Git Wiki Builder GitHub Repository](https://github.com/example/git-wiki-builder)
 - [Git Wiki Builder Usage Guide](https://github.com/example/git-wiki-builder/wiki)
-- [GitHub Actions Documentation](https://docs.github.com/en/actions)
+- [Python Installation Guide](https://docs.python.org/3/installation/index.html)
 
 ---
 
-This documentation provides a comprehensive guide to installing Git Wiki Builder across different platforms, ensuring that you can get started quickly and efficiently. If you encounter any issues not covered here, please refer to the related documentation or reach out for support.
+This documentation provides a comprehensive guide to installing Git Wiki Builder on various platforms, ensuring that you can get started with generating your project's wiki documentation quickly and efficiently. If you encounter any issues, refer to the troubleshooting section or check the related documentation for further assistance.

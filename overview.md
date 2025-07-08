@@ -1,8 +1,8 @@
-# Git Wiki Builder Overview
+# Git Wiki Builder - Overview
 
 ## 🌟 Introduction
 
-Git Wiki Builder is an **AI-powered GitHub Wiki generator** that streamlines the process of creating comprehensive documentation for your projects. By leveraging artificial intelligence, it transforms your project's README, documentation files, and code structure into a well-organized GitHub Wiki, saving you time and effort.
+**Git Wiki Builder** is an AI-powered tool designed to simplify the creation of comprehensive documentation for your projects by automatically generating a GitHub Wiki. With Git Wiki Builder, you can transform your project's README, documentation files, and code structure into a well-organized and professional wiki, saving you time and effort.
 
 [![PyPI version](https://badge.fury.io/py/git-wiki-builder.svg)](https://badge.fury.io/py/git-wiki-builder)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -11,26 +11,26 @@ Git Wiki Builder is an **AI-powered GitHub Wiki generator** that streamlines the
 ## ✨ Key Benefits
 
 - **🤖 AI-Powered**: Utilizes GitHub's hosted AI models (free for public repositories) to generate high-quality content.
-- **🚀 Zero Configuration**: Functions out-of-the-box with sensible defaults, requiring minimal setup.
+- **🚀 Zero Configuration**: Works out-of-the-box with sensible defaults, requiring minimal setup.
 - **⚡ Automated**: Integrates seamlessly with GitHub Actions for continuous documentation updates.
-- **📚 Comprehensive**: Automatically creates a complete wiki structure with multiple sections tailored to your project.
+- **📚 Comprehensive**: Generates a complete wiki structure with multiple sections tailored to your project.
 - **🎯 Intelligent**: Analyzes your project to detect APIs, Docker configurations, tests, and more.
 - **✅ Quality Assured**: Features built-in markdown validation and auto-fixing capabilities.
-- **🔧 Customizable**: Offers flexible prompts and configuration options to suit your project's needs.
-- **💰 Cost-Effective**: Utilizes free GitHub Models for public repositories.
+- **🔧 Customizable**: Offers flexible prompts and configuration options to suit your needs.
+- **💰 Cost-Effective**: Leverages free GitHub Models for public repositories, making it budget-friendly.
 
 ## 🏗️ What It Creates
 
-Git Wiki Builder generates a complete wiki structure, including:
+Git Wiki Builder automatically generates a structured wiki that includes:
 
-- **🏠 Home**: Project overview and navigation
-- **🚀 Getting Started**: Installation, configuration, and first steps
-- **📖 User Guide**: Features, usage examples, and tutorials
-- **🔌 API Reference**: Endpoint documentation (if APIs are detected)
-- **👩‍💻 Development**: Contributing guidelines, setup instructions, and testing
-- **🚢 Deployment**: Deployment guides and best practices
-- **❓ FAQ**: Common questions and troubleshooting tips
-- **📝 Changelog**: Release notes and migration guides
+- **🏠 Home**: Project overview and navigation.
+- **🚀 Getting Started**: Installation instructions, configuration, and first steps.
+- **📖 User Guide**: Detailed features, usage examples, and tutorials.
+- **🔌 API Reference**: Documentation for detected APIs.
+- **👩‍💻 Development**: Guidelines for contributing, setup, and testing.
+- **🚢 Deployment**: Best practices and guides for deployment.
+- **❓ FAQ**: Answers to common questions and troubleshooting tips.
+- **📝 Changelog**: Release notes and migration guides.
 
 ## 🚀 Quick Start
 
@@ -56,7 +56,7 @@ Alternatively, you can manually create the workflow file:
 mkdir -p .github/workflows
 ```bash
 
-Create the `.github/workflows/wiki.yml` file with the following content:
+Create the file `.github/workflows/wiki.yml` with the following content:
 
 ```yaml
 name: Generate Wiki Documentation
@@ -92,7 +92,7 @@ jobs:
 ### 3. Enable Wiki & Push
 
 1. **Enable Wiki in your repository**:
-  - Navigate to **Settings** → **Features** → **Wikis** and ensure it is checked.
+  - Navigate to **Settings** → **Features** → **Wikis** and check the box.
 
 2. **Commit and push**:
    ```bash
@@ -103,7 +103,7 @@ jobs:
 
 3. **Your wiki is ready!** 🎉
   - Visit `https://github.com/yourusername/yourrepo/wiki`
-  - The wiki updates automatically when you modify `README.md`, `docs/`, or source code.
+  - The wiki will automatically update whenever you modify `README.md`, `docs/`, or source code.
 
 ## 🎯 Why Git Wiki Builder?
 
@@ -111,31 +111,31 @@ jobs:
 
 - ❌ Manual wiki creation is time-consuming.
 - ❌ Documentation can quickly become outdated.
-- ❌ Inconsistent structure across projects.
-- ❌ Requires dedicated technical writers.
-- ❌ Hard to maintain comprehensive coverage.
+- ❌ Inconsistent structure across different projects.
+- ❌ Requires dedicated technical writers for quality documentation.
+- ❌ Difficult to maintain comprehensive coverage.
 
 ### Git Wiki Builder Solutions
 
 - ✅ **Automated Generation**: AI creates content from your existing files.
 - ✅ **Always Up-to-Date**: Regenerates documentation on every code change.
-- ✅ **Consistent Structure**: Professional, standardized wiki layout.
-- ✅ **Developer-Friendly**: Integrates with your existing workflow.
-- ✅ **Comprehensive Coverage**: Analyzes the entire project structure.
+- ✅ **Consistent Structure**: Produces a professional, standardized wiki layout.
+- ✅ **Developer-Friendly**: Integrates seamlessly with your existing workflow.
+- ✅ **Comprehensive Coverage**: Analyzes the entire project structure for thorough documentation.
 
 ### Perfect For
 
 - 🔧 **Open Source Projects**: Professional documentation attracts contributors.
 - 🏢 **Enterprise Teams**: Ensures consistent documentation across all repositories.
-- 📚 **API Projects**: Automatic API documentation generation.
+- 📚 **API Projects**: Automatically generates API documentation.
 - 🚀 **Startups**: Achieve a professional appearance without dedicated resources.
-- 👨‍🎓 **Learning Projects**: Well-documented code for portfolios.
+- 👨‍🎓 **Learning Projects**: Well-documented code enhances portfolios.
 
 ## 🛠️ Advanced Usage
 
 ### Local Testing
 
-You can test your wiki generation locally before publishing:
+Before publishing, you can test the generation locally:
 
 ```bash
 
@@ -150,7 +150,7 @@ git-wiki-builder --verbose --dry-run
 
 ### Custom Configuration
 
-Create a `.git-wiki-builder.yml` file in your project root:
+You can customize the behavior of Git Wiki Builder by creating a configuration file named `.git-wiki-builder.yml`:
 
 ```yaml
 
@@ -175,7 +175,7 @@ validation:
 
 ### Alternative AI Providers
 
-You can configure alternative AI providers by specifying them in your configuration file:
+You can also use alternative AI providers by specifying them in your configuration:
 
 ```yaml
 
@@ -194,7 +194,7 @@ ai:
 
 ### Custom Prompts
 
-Create a `custom-prompts.yml` file to define your custom prompts:
+To create custom prompts, create a file named `custom-prompts.yml`:
 
 ```yaml
 home: |
@@ -216,7 +216,7 @@ git-wiki-builder --prompt-file custom-prompts.yml
 
 ## 📊 Supported Project Types
 
-Git Wiki Builder works with **any project** but provides enhanced support for:
+Git Wiki Builder is versatile and works with **any project**, but it provides enhanced support for:
 
 | Technology | Auto-Detected Features |
 |------------|------------------------|
@@ -229,6 +229,8 @@ Git Wiki Builder works with **any project** but provides enhanced support for:
 
 ## 🔧 Command Line Options
 
+You can run Git Wiki Builder with various options:
+
 ```bash
 git-wiki-builder [OPTIONS]
 
@@ -236,7 +238,7 @@ Options:
   -r, --repo-path DIRECTORY    Repository path (default: current directory)
   -c, --config-file FILE       Custom configuration file
   -p, --prompt-file FILE       Custom prompt templates
-  -o, --output-dir DIRECTORY   Local output directory
+  -o, --output-dir DIRECTORY    Local output directory
   --ai-provider [github|openai|anthropic]  AI provider (default: github)
   --ai-model TEXT              Specific model to use
   --dry-run                    Generate locally without publishing
@@ -268,7 +270,7 @@ We welcome contributions! See our [Contributing Guide](CONTRIBUTING.md) for deta
 
 ### Development Setup
 
-To set up the development environment:
+To set up a development environment, clone the repository and install the dependencies:
 
 ```bash
 git clone https://github.com/example/git-wiki-builder.git

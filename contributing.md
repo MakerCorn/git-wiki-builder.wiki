@@ -14,13 +14,25 @@
 - [Code Review Procedures](#code-review-procedures)
 - [Development Tools](#development-tools)
 
+---
+
 ## Project Overview
 
-**Git Wiki Builder** is an AI-powered tool designed to automate the creation of comprehensive documentation for GitHub projects. It intelligently analyzes project files and generates a structured wiki, making documentation easier and more efficient.
+**Git Wiki Builder** is an AI-powered tool designed to automatically generate comprehensive documentation for GitHub projects. It transforms project files into a well-structured GitHub Wiki, enhancing the documentation process and ensuring consistent quality.
+
+---
 
 ## Development Environment Setup
 
-To set up the development environment for Git Wiki Builder, follow these steps:
+To set up your development environment for Git Wiki Builder, follow these steps:
+
+### Prerequisites
+
+- Python 3.8 or higher
+- Git
+- Access to a terminal or command line interface
+
+### Installation Steps
 
 1. **Clone the Repository**:
    ```bash
@@ -39,24 +51,26 @@ To set up the development environment for Git Wiki Builder, follow these steps:
    pip install -e ".[dev]"
 ```python
 
-4. **Set Up Environment Variables**:
-   Create a `.env` file in the project root and add your API keys:
-   ```plaintext
-   OPENAI_API_KEY=your_openai_api_key
-   GITHUB_TOKEN=your_github_token
-   GITHUB_REPOSITORY=owner/repo-name
+4. **Set Environment Variables**:
+   Ensure you have the following environment variables set:
+   ```bash
+   export GITHUB_TOKEN="your-github-token"
+   export OPENAI_API_KEY="your-openai-api-key"  # If using OpenAI
 ```python
+
+---
 
 ## Coding Standards and Guidelines
 
-- **Language**: Python 3.8+
-- **Style Guide**: Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) for Python code style.
-- **Docstrings**: Use [Google style](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings) for docstrings.
-- **Type Annotations**: Use type hints for function signatures.
-- **Commit Messages**: Use clear and concise commit messages. Follow the format:
+- **PEP 8 Compliance**: Follow PEP 8 style guidelines for Python code.
+- **Docstrings**: Use docstrings for all public modules, classes, and functions.
+- **Type Annotations**: Use type hints for function parameters and return types.
+- **Commit Messages**: Write clear and concise commit messages. Use the format:
 ```python
-  [TYPE] Short description (e.g., feat: add new feature)
+  [Type] Short description (e.g., [Fix] Corrected typo in README)
 ```javascript
+
+---
 
 ## Project Structure and Architecture
 
@@ -76,56 +90,57 @@ git-wiki-builder/
 │       ├── prompt_manager.py
 │       ├── publisher.py
 │       ├── utils.py
-│       ├── validator.py
-│       └── ...
+│       └── validator.py
 │
 ├── tests/
-│   ├── test_generator.py
-│   ├── test_publisher.py
-│   └── ...
+│   └── test_git_wiki_builder.py
 │
 ├── .github/
 │   └── workflows/
 │       └── wiki.yml
 │
-├── .env
 ├── .gitignore
 ├── LICENSE
 ├── README.md
-└── setup.py
-```yaml
+└── requirements.txt
+```text
 
 ### Key Components
 
 - **src/git_wiki_builder/**: Contains the main application code.
 - **tests/**: Contains unit tests for the application.
-- **.github/workflows/**: Contains CI/CD workflow configurations.
+- **.github/workflows/**: Contains CI/CD workflow files for GitHub Actions.
+
+---
 
 ## Testing Procedures
 
-To run tests, ensure you have installed the testing dependencies and then execute:
+### Running Tests
 
+To run the tests, use the following command:
 ```bash
 pytest
-```python
+```bash
 
 ### Writing Tests
 
-- Place your tests in the `tests/` directory.
-- Use `pytest` as the testing framework.
-- Follow the naming convention `test_*.py` for test files.
+- Follow the naming convention `test_<module>.py` for test files.
+- Use `pytest` for writing and running tests.
+- Ensure that all new features and bug fixes are covered by tests.
+
+---
 
 ## CI/CD Pipeline
 
-Git Wiki Builder utilizes GitHub Actions for CI/CD. The workflow is defined in `.github/workflows/wiki.yml`.
+Git Wiki Builder uses GitHub Actions for CI/CD. The workflow file is located at `.github/workflows/wiki.yml`.
 
-### Key Steps in the CI/CD Pipeline:
+### Key Steps in the CI/CD Pipeline
 
-1. **Trigger**: The workflow is triggered on pushes to the `main` branch or when manually dispatched.
-2. **Checkout Code**: The repository is checked out using `actions/checkout`.
-3. **Set Up Python**: Python is set up using `actions/setup-python`.
-4. **Install Dependencies**: The project dependencies are installed.
-5. **Run Git Wiki Builder**: The command `git-wiki-builder` is executed to generate the wiki.
+1. **Trigger**: The workflow is triggered on pushes to the main branch or when specific paths change.
+2. **Checkout Code**: Uses `actions/checkout` to pull the latest code.
+3. **Set Up Python**: Uses `actions/setup-python` to set up the Python environment.
+4. **Install Dependencies**: Installs the required packages.
+5. **Run Git Wiki Builder**: Executes the command to generate the wiki.
 
 ### Example Workflow Configuration
 
@@ -153,58 +168,74 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
 ```python
 
+---
+
 ## Contribution Guidelines
 
 We welcome contributions! Please follow these guidelines:
 
-1. **Fork the Repository**: Create a personal fork of the repository.
-2. **Create a Feature Branch**: Use a descriptive name for your branch.
+1. **Fork the Repository**: Create your own fork of the repository.
+2. **Create a Branch**: Make changes in a separate branch.
    ```bash
-   git checkout -b feature/your-feature-name
+   git checkout -b feature/your-feature
 ```bash
-3. **Make Changes**: Implement your changes and ensure they follow the coding standards.
-4. **Run Tests**: Ensure all tests pass before committing.
-5. **Commit and Push**:
+3. **Commit Your Changes**: Make sure to write clear commit messages.
+4. **Push to Your Fork**:
    ```bash
-   git add .
-   git commit -m "feat: add new feature"
-   git push origin feature/your-feature-name
+   git push origin feature/your-feature
 ```bash
-6. **Create a Pull Request**: Submit a pull request to the `main` branch.
-
-## Debugging and Troubleshooting Tips
-
-- **Verbose Logging**: Use the `--verbose` flag to enable detailed logging.
-- **Dry Run**: Use the `--dry-run` option to test the generation without publishing.
-- **Check Environment Variables**: Ensure all required environment variables are set correctly.
-- **Review Workflow Logs**: Check GitHub Actions logs for any errors during CI/CD runs.
-
-## Build and Release Processes
-
-1. **Build**: The project is built automatically during the CI/CD pipeline.
-2. **Release**: Use GitHub Releases to tag and release new versions. Follow semantic versioning.
-
-### Example Release Process
-
-```bash
-git tag -a v1.0.0 -m "Release version 1.0.0"
-git push origin v1.0.0
-```bash
-
-## Code Review Procedures
-
-- **Pull Requests**: All contributions must be submitted as pull requests.
-- **Review Process**: At least one other developer should review the code before merging.
-- **Code Quality**: Ensure the code adheres to the coding standards and passes all tests.
-
-## Development Tools
-
-- **Python**: [Python 3.8+](https://www.python.org/downloads/)
-- **Pytest**: [Pytest Documentation](https://docs.pytest.org/en/stable/)
-- **GitHub Actions**: [GitHub Actions Documentation](https://docs.github.com/en/actions)
-- **Prettier**: For code formatting (if applicable).
-- **VSCode**: Recommended IDE with Python extensions.
+5. **Create a Pull Request**: Submit a pull request to the main repository.
 
 ---
 
-This documentation provides a comprehensive guide for developers working on Git Wiki Builder. For further assistance, please refer to the [GitHub Issues](https://github.com/example/git-wiki-builder/issues) or [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions).
+## Debugging and Troubleshooting Tips
+
+### Common Issues
+
+- **Environment Variables Not Set**: Ensure all required environment variables are set correctly.
+- **Dependency Issues**: Run `pip install -e ".[dev]"` to ensure all dependencies are installed.
+- **CI/CD Failures**: Check the Actions tab in GitHub for logs and error messages.
+
+### Debugging Commands
+
+- Run Git Wiki Builder in verbose mode for detailed logs:
+  ```bash
+  git-wiki-builder --verbose
+```bash
+
+---
+
+## Build and Release Processes
+
+### Building the Project
+
+To build the project, ensure all dependencies are installed and run:
+```bash
+python setup.py sdist bdist_wheel
+```python
+
+### Releasing
+
+1. Update the version number in `setup.py`.
+2. Create a new release on GitHub using the generated artifacts.
+
+---
+
+## Code Review Procedures
+
+- **Pull Requests**: All contributions should be made via pull requests.
+- **Review Process**: At least one other team member should review the code before merging.
+- **Feedback**: Provide constructive feedback and suggestions for improvement.
+
+---
+
+## Development Tools
+
+- **Code Editor**: Use any code editor of your choice (e.g., VSCode, PyCharm).
+- **Version Control**: Git for version control.
+- **Testing Framework**: `pytest` for running tests.
+- **CI/CD**: GitHub Actions for continuous integration and deployment.
+
+---
+
+This documentation should provide a comprehensive guide for developers looking to contribute to or work with the Git Wiki Builder project. For further questions or clarifications, feel free to reach out via [GitHub Discussions](https://github.com/example/git-wiki-builder/discussions) or [Report Issues](https://github.com/example/git-wiki-builder/issues).

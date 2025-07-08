@@ -6,7 +6,7 @@ Get your GitHub Wiki up and running in under 5 minutes with Git Wiki Builder!
 
 ### Option 1: One-Command Setup
 
-Run the following command in your repository root to set everything up automatically:
+Run this command in your repository root:
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/example/git-wiki-builder/main/setup-wiki.sh | bash
@@ -107,7 +107,7 @@ Based on your project, Git Wiki Builder creates:
 
 ### Custom Configuration
 
-You can create a custom configuration by adding a `.git-wiki-builder.yml` file in your repository root:
+Create `.git-wiki-builder.yml` in your repo root:
 
 ```yaml
 
@@ -127,7 +127,7 @@ wiki_structure:
 
 ### Custom Prompts
 
-Create a `custom-prompts.yml` file to define specific prompts for your wiki:
+Create `custom-prompts.yml`:
 
 ```yaml
 home: |
@@ -140,8 +140,7 @@ installation: |
   Include troubleshooting tips.
 ```yaml
 
-Use this configuration in your `.git-wiki-builder.yml`:
-
+Use with:
 ```yaml
 
 # In .git-wiki-builder.yml
@@ -152,7 +151,7 @@ prompt:
 
 ## 🧪 Testing Locally
 
-Before pushing, you can test your wiki generation locally:
+Before pushing, test your wiki generation:
 
 ```bash
 
@@ -188,21 +187,21 @@ ls wiki-preview/
 ### Common Issues
 
 - **"No README file found"**
-  - Ensure you have `README.md` in your repository root.
+  - Ensure you have `README.md` in your repository root
 
 - **"Repository not found"**
-  - Check repository permissions.
-  - Ensure `GITHUB_TOKEN` has proper access.
+  - Check repository permissions
+  - Ensure `GITHUB_TOKEN` has proper access
 
 - **"Wiki generation failed"**
-  - Check if your repository is public (required for free GitHub Models).
-  - Or configure an alternative AI provider with an API key.
+  - Check if your repository is public (required for free GitHub Models)
+  - Or configure an alternative AI provider with API key
 
 ## 📚 Next Steps
 
-- **Customize**: Add custom prompts or configuration.
-- **Enhance**: Improve your README and docs for better wiki content.
-- **Automate**: Set up additional triggers or schedules.
+- **Customize**: Add custom prompts or configuration
+- **Enhance**: Improve your README and docs for better wiki content
+- **Automate**: Set up additional triggers or schedules
 - **Share**: Your professional wiki attracts more contributors!
 
 ## 🆘 Need Help?
